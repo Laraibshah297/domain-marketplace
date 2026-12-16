@@ -119,13 +119,13 @@ const dialog = (preset = '') => `
     <button type="button" class="x" data-close aria-label="Close">${icons.x}</button>
   </div>
   <form novalidate>
-    <div class="fld full"><label for="f-domain">Domain</label>
+    <div class="fld full"><label for="f-domain">Domain <span class="req" aria-hidden="true">*</span></label>
       <select id="f-domain" name="domain" required data-default="${esc(preset)}">
         ${D.map((d) => `<option${d.name === preset ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}
       </select></div>
-    <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-    <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="fld full"><label for="f-amount">Your offer</label>
+    <div class="fld"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true"></div>
+    <div class="fld"><label for="f-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-required="true"></div>
+    <div class="fld full"><label for="f-amount">Your offer <span class="req" aria-hidden="true">*</span></label>
       <div class="amount">
         <select name="currency" aria-label="Currency">${site.currencies.map((c) => `<option>${c}</option>`).join('')}</select>
         <input id="f-amount" name="amount" type="number" inputmode="decimal" min="1" step="any" placeholder="Amount" required>
@@ -133,7 +133,7 @@ const dialog = (preset = '') => `
     <div class="fld full"><label for="f-phone">Phone or WhatsApp <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
     <div class="fld full"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" placeholder="What you plan to build, your timeline, or other names you want in a bundle"></textarea></div>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
-    <p class="form-note">Your details are used only to reply to this offer. An offer is not binding until both sides agree.</p>
+    <p class="form-note"><span class="req">*</span> Required. Your details are used only to reply to this offer. An offer is not binding until both sides agree.</p>
     <p class="status" role="status" aria-live="polite"></p>
     <div class="form-actions">${btn('Send offer', { cls: 'accent', attrs: 'type="submit"' }).replace('type="button" ', '')}</div>
   </form>

@@ -285,6 +285,7 @@ dialog.offer[open]{animation:pop .5s var(--ease)}
 .fld{display:grid;gap:6px;min-width:0}
 .fld.full{grid-column:1/-1}
 .fld label{font-size:.9rem;font-weight:600}
+.req{color:#B3261E;font-weight:700}
 .fld label .opt{color:var(--muted);font-weight:400}
 .fld input,.fld select,.fld textarea{font:500 1rem var(--font);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
 .fld textarea{min-height:110px;resize:vertical}

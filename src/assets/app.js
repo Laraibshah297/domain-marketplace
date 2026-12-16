@@ -31,7 +31,7 @@
     const nameEl = bar.querySelector('.bar-name');
     const label = bar.querySelector('[data-bar-label]');
     const measure = d.createElement('span');
-    measure.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-weight:850;letter-spacing:-.055em;font-size:100px;font-family:var(--font)';
+    measure.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;visibility:hidden;white-space:nowrap;font-weight:850;letter-spacing:-.055em;font-size:100px;font-family:var(--font)';
     d.body.appendChild(measure);
     const maxPx = () => Math.min(innerWidth * 0.105, 168);
     const fit = (text) => {
@@ -140,6 +140,8 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.querySelector('[name=company_site]').value) return; // honeypot
+    const em = form.querySelector('[name=email]');
+    em.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? '' : 'Please enter a valid email address so we can reply to your offer.');
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
     delete data.company_site;
