@@ -66,7 +66,14 @@ p a:hover{color:var(--accent)}
 
 /* Hero */
 .hero{padding-block:clamp(40px,8vw,110px) clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(1.35rem,2.4vw,2rem);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 clamp(28px,4vw,48px);max-width:30ch}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.hero h1{font-size:clamp(1.35rem,2.4vw,2rem);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0;max-width:26ch}
+.badge{margin:0;display:inline-flex;align-items:baseline;gap:8px;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;font-size:clamp(1rem,1.4vw,1.2rem);font-weight:600;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent);animation:glow 3.2s var(--ease) infinite}
+.badge b{font-size:1.4em;font-weight:850;letter-spacing:-.03em}
+@keyframes glow{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--accent) 6%,transparent)}}
+.tagline{display:flex;flex-wrap:wrap;gap:6px 0;margin:14px 0 clamp(28px,4vw,48px);font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:700;letter-spacing:-.01em;color:var(--muted)}
+.tagline span+span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin:0 14px;vertical-align:middle}
+@media (max-width:560px){.tagline span+span::before{margin:0 8px}.tagline{font-size:1rem}}
 .hero h1 em{font-style:normal;color:var(--muted)}
 .bar{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);text-decoration:none;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:clamp(14px,2vw,26px) 0;overflow:hidden}
 .bar-lock{flex:none;width:clamp(26px,3.2vw,46px);height:clamp(26px,3.2vw,46px);color:var(--accent)}
@@ -83,7 +90,7 @@ p a:hover{color:var(--accent)}
 .stats{display:flex;gap:clamp(24px,5vw,72px);margin:clamp(40px,6vw,80px) 0 0;padding:0;list-style:none;flex-wrap:wrap}
 .stats li{display:flex;flex-direction:column}
 .stats b{font-size:clamp(2.2rem,4vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.stats span{color:var(--muted);font-size:.95rem;margin-top:6px}
+.stats span{color:var(--muted);font-size:1rem;font-weight:700;letter-spacing:.02em;margin-top:6px}
 @media (max-width:760px){.hero-foot{grid-template-columns:1fr}}
 
 /* Section heads */

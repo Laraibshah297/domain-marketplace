@@ -146,29 +146,6 @@ export const domains = [
     keywords: ['number one', 'best', 'retail', 'marketplace', 'short domain'],
   },
   {
-    name: 'Cynur.com',
-    cat: 'tech',
-    est: [800, 2500],
-    registered: '2024-11-04',
-    kind: 'Five letter brandable',
-    tagline: 'Five letters, one syllable feel, ready for a logo.',
-    meaning: 'An invented word with a “cy” sound that recalls cyber and science, with no fixed meaning to limit it.',
-    summary:
-      'Cynur.com is a five letter brandable .com domain for sale. It has no dictionary meaning to restrict it, a technical sound that suits cybersecurity, cloud or AI products, and the short length that makes a clean wordmark.',
-    uses: ['Cybersecurity startup', 'Cloud or developer platform', 'AI product or research lab', 'Consumer electronics brand'],
-    buyers: 'Tech founders who want an ownable, trademark friendly name.',
-    points: [
-      { h: 'Five letter .com', t: 'Short .com names are scarce. Five letters keeps the brand compact in a logo and an email address.' },
-      { h: 'Ownable', t: 'An invented word is easier to protect as a trademark than a common word.' },
-      { h: 'Tech sound', t: 'The opening “cy” echoes cyber, cycle and cypher, so the name feels technical without saying so.' },
-    ],
-    faq: [
-      { q: 'How is Cynur pronounced?', a: 'Most people say “sigh nur” or “sin ur”. As a new brand, the owner gets to set the pronunciation.' },
-      { q: 'What industries suit Cynur.com?', a: 'Cybersecurity, cloud infrastructure, AI and consumer electronics fit best, but the name has no meaning that rules other fields out.' },
-    ],
-    keywords: ['brandable', 'cybersecurity', 'cloud', 'tech startup', 'five letter'],
-  },
-  {
     name: 'EncryptMint.com',
     cat: 'tech',
     est: [300, 1000],

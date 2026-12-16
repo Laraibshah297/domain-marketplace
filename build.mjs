@@ -70,7 +70,7 @@ const header = (rel, current) => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">${esc(site.mark)}</span><span>${esc(site.name)} <small>${D.length} names for sale</small></span></a>
+    <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">${esc(site.mark)}</span><span>${esc(site.name)} <small>Premium domains</small></span></a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="${L(rel)}#portfolio">Portfolio</a>
       <a class="link" href="${L(rel, 'how-it-works/')}"${current === 'how' ? ' aria-current="page"' : ''}>How it works</a>
@@ -90,7 +90,7 @@ const footer = (rel) => `
       </div>
       <nav class="ftr-cols" aria-label="Footer">
         <div><h2>Categories</h2><ul>${catKeys.map((c) => `<li><a href="${L(rel, `category/${c}/`)}">${esc(categories[c].label)}<span>${catCounts[c]}</span></a></li>`).join('')}</ul></div>
-        <div><h2>Popular names</h2><ul>${['Lend.pk', 'No1.com.pk', 'T20.com.pk', 'Ghost.pk', 'Cynur.com', 'FreelanceFront.com'].map((n) => `<li><a href="${L(rel, `domains/${slugOf(n)}/`)}">${esc(n)}</a></li>`).join('')}</ul></div>
+        <div><h2>Popular names</h2><ul>${['Lend.pk', 'No1.com.pk', 'T20.com.pk', 'Ghost.pk', 'Claim.pk', 'FreelanceFront.com'].map((n) => `<li><a href="${L(rel, `domains/${slugOf(n)}/`)}">${esc(n)}</a></li>`).join('')}</ul></div>
         <div><h2>Buying</h2><ul>
           <li><a href="${L(rel)}#portfolio">All domains</a></li>
           <li><a href="${L(rel, 'how-it-works/')}">How it works</a></li>
@@ -222,11 +222,15 @@ const home = () => {
     ...['pk', 'com.pk', 'com'].map((t) => [t, tldLabel[t], tldCounts[t]]),
     ...catKeys.map((c) => [c, categories[c].label, catCounts[c]]),
   ].map(([k, l, n]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${k === 'all'}">${esc(l)}<span class="n">${n}</span></button>`).join('');
-  const order = ['Lend.pk', 'No1.com.pk', 'Ghost.pk', 'Cynur.com', 'T20.com.pk', 'Intelligent.pk', 'Claim.pk', 'Song.com.pk', 'AnalyzeUrl.com', 'Horror.pk', 'Borrow.pk', 'Readers.pk', 'DnHow.com', 'JpgSize.com', 'EncryptMint.com', 'FreelanceFront.com', 'Purisrar.com', 'RevenueHarbor.com'];
+  const order = ['Lend.pk', 'No1.com.pk', 'Ghost.pk', 'T20.com.pk', 'Intelligent.pk', 'Claim.pk', 'Song.com.pk', 'AnalyzeUrl.com', 'Horror.pk', 'Borrow.pk', 'Readers.pk', 'DnHow.com', 'JpgSize.com', 'EncryptMint.com', 'FreelanceFront.com', 'Purisrar.com', 'RevenueHarbor.com'];
   const names = order.map((n) => D.find((d) => d.name === n)).map((d) => ({ name: d.name, href: L(rel, `domains/${d.slug}/`) }));
   const body = `
 <section class="hero wrap" aria-labelledby="h1">
-  <h1 id="h1">Premium .pk, .com.pk and .com domain names for sale. <em>${D.length} names, sold by the owner, open to offers.</em></h1>
+  <div class="hero-top">
+    <h1 id="h1">Premium .pk, .com.pk and .com domain names for sale.</h1>
+    <p class="badge"><b>15 Years</b> of Success</p>
+  </div>
+  <p class="tagline"><span>Premium</span><span>Brandable</span><span>Liquid Domains</span></p>
   <a class="bar" data-bar data-names="${esc(JSON.stringify(names))}" href="${names[0].href}" aria-label="View ${esc(names[0].name)}">
     <span class="bar-lock">${icons.lock}</span>
     <span class="bar-name" aria-hidden="true">${nameHtml(names[0].name)}</span>
@@ -237,11 +241,10 @@ const home = () => {
     <div class="hero-cta">${btn('Browse the names', { href: '#portfolio', cls: 'ghost' })}${btn('Make an offer', { cls: 'accent', attrs: 'data-offer="" aria-haspopup="dialog"' })}</div>
   </div>
   <ul class="stats" aria-label="Portfolio at a glance">
-    <li><b>${D.length}</b><span>domain names</span></li>
-    <li><b>${tldCounts.pk}</b><span>on .pk</span></li>
-    <li><b>${tldCounts['com.pk']}</b><span>on .com.pk</span></li>
-    <li><b>${tldCounts.com}</b><span>on .com</span></li>
-    <li><b>${D.filter((d) => d.len <= 5).length}</b><span>with five letters or fewer</span></li>
+    <li><b>${tldCounts.pk}</b><span>.PK</span></li>
+    <li><b>${tldCounts['com.pk']}</b><span>.COM.PK</span></li>
+    <li><b>${tldCounts.com}</b><span>.COM</span></li>
+    <li><b>${D.filter((d) => d.len <= 5).length}</b><span title="Five letters or fewer">5L</span></li>
   </ul>
 </section>
 
@@ -261,7 +264,7 @@ const home = () => {
     <ul class="reasons">
       <li data-reveal><h3>Straight from the owner</h3><p>No marketplace in the middle and no broker commission added to your price. You talk to the person who holds the domain.</p></li>
       <li data-reveal><h3>Pakistan’s short names</h3><p>Single words like Lend, Ghost, Claim and Song on .pk are limited. Once one is in use, nobody else can register it.</p></li>
-      <li data-reveal><h3>Global .com brands</h3><p>Brandables and exact match names like Cynur.com, AnalyzeUrl.com and RevenueHarbor.com for products that sell worldwide.</p></li>
+      <li data-reveal><h3>Global .com brands</h3><p>Brandables and exact match names like AnalyzeUrl.com, FreelanceFront.com and RevenueHarbor.com for products that sell worldwide.</p></li>
       <li data-reveal><h3>Sets that work together</h3><p>Lend and Borrow, JpgSize and PicCeaner, Horror and Ghost: related names can be bought as one bundle.</p></li>
       <li data-reveal><h3>Your price, your currency</h3><p>Offer in rupees, dollars, euros, pounds, dirhams or riyals. Every serious offer gets a reply.</p></li>
     </ul>
