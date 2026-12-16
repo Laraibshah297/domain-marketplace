@@ -1,20 +1,21 @@
-// The portfolio. Names are kept exactly as registered (including Feelance.com.pk and PicCeaner.com).
-// No prices or valuations are stated anywhere: every name is sold by offer.
+// The portfolio. .com registration dates come from Verisign RDAP (checked 2026-12-16).
+// est: our estimated resale range in USD, from length, extension, word type and demand. Not an appraisal.
 
 export const categories = {
-  finance: 'Finance & lending',
-  media: 'Stories & media',
-  tools: 'Web tools',
-  work: 'Freelance & work',
-  sport: 'Sport',
-  brand: 'Brandable',
-  security: 'Privacy & security',
+  finance: { label: 'Finance & fintech', blurb: 'Lending, insurance claims and revenue names for banks, NBFCs and fintech apps.' },
+  tech: { label: 'AI & technology', blurb: 'Brandable and dictionary names for AI, cloud, crypto and security products.' },
+  tools: { label: 'Web tools & SaaS', blurb: 'Exact match names for online tools people search for every day.' },
+  urdu: { label: 'Urdu fiction & stories', blurb: 'Urdu words and phrases loved by readers of mystery, spy and detective fiction.' },
+  media: { label: 'Entertainment & media', blurb: 'Genre and media words for music, horror, books and streaming.' },
+  short: { label: 'Short & sports', blurb: 'Three character names that fit on a scoreboard, a jersey or an app icon.' },
+  work: { label: 'Freelance & jobs', blurb: 'Names for gig platforms, job boards and freelancer communities.' },
 };
 
 export const domains = [
   {
     name: 'Lend.pk',
     cat: 'finance',
+    est: [1500, 4000],
     kind: 'Dictionary word',
     tagline: 'One verb that is the whole lending business, on the national extension.',
     meaning: '"Lend" is the core verb of credit: giving money or goods on the promise they come back.',
@@ -36,6 +37,7 @@ export const domains = [
   {
     name: 'Borrow.pk',
     cat: 'finance',
+    est: [1000, 3000],
     kind: 'Dictionary word',
     tagline: 'The customer side of credit, in six letters.',
     meaning: '"Borrow" is what the customer does: take something now and return it later.',
@@ -57,6 +59,7 @@ export const domains = [
   {
     name: 'Claim.pk',
     cat: 'finance',
+    est: [800, 2500],
     kind: 'Dictionary word',
     tagline: 'Five letters for insurance, refunds and rewards.',
     meaning: '"Claim" means to ask for what you are owed: an insurance payout, a refund, a prize or a right.',
@@ -78,6 +81,8 @@ export const domains = [
   {
     name: 'RevenueHarbor.com',
     cat: 'finance',
+    est: [500, 1500],
+    registered: '2026-01-23',
     kind: 'Two word brand',
     tagline: 'A calm, safe place for money to land.',
     meaning: 'Revenue plus harbor: the place where income arrives and is kept safe.',
@@ -98,7 +103,8 @@ export const domains = [
   },
   {
     name: 'Intelligent.pk',
-    cat: 'brand',
+    cat: 'tech',
+    est: [500, 1500],
     kind: 'Dictionary word',
     tagline: 'A one word promise for AI, education and smart products.',
     meaning: '"Intelligent" means able to learn, understand and decide. It is also the word buyers use for AI products.',
@@ -119,7 +125,8 @@ export const domains = [
   },
   {
     name: 'No1.com.pk',
-    cat: 'brand',
+    cat: 'short',
+    est: [800, 2500],
     kind: 'Ultra short',
     tagline: 'Three characters that say “the best” in any language.',
     meaning: '"No1" is the universal shorthand for number one: first place, top choice, the leader.',
@@ -140,7 +147,9 @@ export const domains = [
   },
   {
     name: 'Cynur.com',
-    cat: 'brand',
+    cat: 'tech',
+    est: [800, 2500],
+    registered: '2024-11-04',
     kind: 'Five letter brandable',
     tagline: 'Five letters, one syllable feel, ready for a logo.',
     meaning: 'An invented word with a “cy” sound that recalls cyber and science, with no fixed meaning to limit it.',
@@ -161,7 +170,9 @@ export const domains = [
   },
   {
     name: 'EncryptMint.com',
-    cat: 'security',
+    cat: 'tech',
+    est: [300, 1000],
+    registered: '2026-01-23',
     kind: 'Two word brand',
     tagline: 'Security and fresh value in one name.',
     meaning: 'Encrypt (to protect data) plus mint (to create new value, and something fresh).',
@@ -182,7 +193,8 @@ export const domains = [
   },
   {
     name: 'Ghost.pk',
-    cat: 'security',
+    cat: 'media',
+    est: [800, 2500],
     kind: 'Dictionary word',
     tagline: 'Five letters for privacy, gaming or stories.',
     meaning: '"Ghost" is a spirit, and also slang for being invisible online or disappearing without a trace.',
@@ -204,6 +216,7 @@ export const domains = [
   {
     name: 'Horror.pk',
     cat: 'media',
+    est: [500, 1500],
     kind: 'Dictionary word',
     tagline: 'The genre itself, on the national extension.',
     meaning: '"Horror" is the genre of fear: films, stories, games and real life mysteries.',
@@ -224,7 +237,9 @@ export const domains = [
   },
   {
     name: 'Purisrar.com',
-    cat: 'media',
+    cat: 'urdu',
+    est: [300, 1200],
+    registered: '2020-12-27',
     kind: 'Urdu word',
     tagline: 'The Urdu word for mysterious, ready for a story brand.',
     meaning: '"Pur-israr" (پراسرار) means mysterious or full of secrets in Urdu.',
@@ -245,7 +260,9 @@ export const domains = [
   },
   {
     name: 'JasoosiDunya.com',
-    cat: 'media',
+    cat: 'urdu',
+    est: [200, 800],
+    registered: '2026-09-08',
     kind: 'Urdu phrase',
     tagline: '“The world of detectives” for Urdu crime fiction.',
     meaning: '"Jasoosi dunya" (جاسوسی دنیا) means the world of detective fiction in Urdu.',
@@ -266,7 +283,9 @@ export const domains = [
   },
   {
     name: 'ImranSeries.com',
-    cat: 'media',
+    cat: 'urdu',
+    est: [300, 1000],
+    registered: '2026-02-01',
     kind: 'Exact match',
     tagline: 'An exact match name for fans of Urdu spy fiction.',
     meaning: 'The name readers use when they search for the much loved Urdu spy novel genre.',
@@ -287,7 +306,9 @@ export const domains = [
   },
   {
     name: 'MazharKaleem.com',
-    cat: 'media',
+    cat: 'urdu',
+    est: [150, 600],
+    registered: '2026-02-01',
     kind: 'Name domain',
     tagline: 'A name searched by Urdu spy fiction readers.',
     meaning: 'The name of a widely read writer of Urdu spy novels, searched by readers of the genre.',
@@ -309,6 +330,7 @@ export const domains = [
   {
     name: 'Readers.pk',
     cat: 'media',
+    est: [400, 1200],
     kind: 'Dictionary word',
     tagline: 'A home for the people who read.',
     meaning: '"Readers" names the audience itself: people who read books, news and stories.',
@@ -330,6 +352,7 @@ export const domains = [
   {
     name: 'Song.com.pk',
     cat: 'media',
+    est: [500, 1500],
     kind: 'Dictionary word',
     tagline: 'Four letters for music, lyrics and playlists.',
     meaning: '"Song" is the basic unit of music: what people stream, sing and search for.',
@@ -350,7 +373,8 @@ export const domains = [
   },
   {
     name: 'T20.com.pk',
-    cat: 'sport',
+    cat: 'short',
+    est: [1000, 3000],
     kind: 'Ultra short',
     tagline: 'The format Pakistan watches, in three characters.',
     meaning: '"T20" is Twenty20 cricket, the short format behind the biggest leagues and world cups.',
@@ -372,6 +396,8 @@ export const domains = [
   {
     name: 'AnalyzeUrl.com',
     cat: 'tools',
+    est: [500, 1800],
+    registered: '2026-01-23',
     kind: 'Exact match',
     tagline: 'A tool name that tells users exactly what to do.',
     meaning: 'Analyze plus URL: check any web address for SEO, speed, safety or links.',
@@ -393,6 +419,8 @@ export const domains = [
   {
     name: 'JpgSize.com',
     cat: 'tools',
+    est: [400, 1500],
+    registered: '2026-01-30',
     kind: 'Exact match',
     tagline: 'For a tool that resizes and compresses images.',
     meaning: 'JPG (the most common photo format) plus size: change or reduce image file size.',
@@ -403,7 +431,7 @@ export const domains = [
     points: [
       { h: 'Everyday need', t: 'Job portals, exam forms and visa applications ask for photos under a set size, so users look for this tool often.' },
       { h: 'Exact match', t: 'Users search phrases like “jpg size reduce” and “jpg size in kb”. The domain matches.' },
-      { h: 'Pairs with PicCeaner.com', t: 'Two image tool names in one portfolio for a suite of photo utilities.' },
+      { h: 'Pairs with PicCleaner.com', t: 'Two image tool names in one portfolio for a suite of photo utilities.' },
     ],
     faq: [
       { q: 'What should be built on JpgSize.com?', a: 'A browser based image resizer and compressor that lets users set a target size in KB or pixels, plus format conversion.' },
@@ -412,13 +440,15 @@ export const domains = [
     keywords: ['jpg size', 'resize image', 'compress jpg', 'image size in kb'],
   },
   {
-    name: 'PicCeaner.com',
+    name: 'PicCleaner.com',
     cat: 'tools',
-    kind: 'Brandable',
+    est: [500, 1800],
+    registered: '2026-01-30',
+    kind: 'Two word brand',
     tagline: 'A short, friendly name for a photo clean up tool.',
-    meaning: 'Pic (picture) plus a play on cleaner: remove backgrounds, objects or noise from photos.',
+    meaning: 'Pic (picture) plus cleaner: remove backgrounds, objects or noise from photos.',
     summary:
-      'PicCeaner.com is a brandable .com domain for sale. It reads as “pic cleaner” and fits an AI photo tool that removes backgrounds, objects, watermarks or blur, or a photo editing app for sellers and creators.',
+      'PicCleaner.com is a two word .com domain for sale. It fits an AI photo tool that removes backgrounds, objects, watermarks or blur, or a photo editing app for sellers and creators.',
     uses: ['AI background remover', 'Object and blemish removal tool', 'Photo enhancer for online sellers', 'Image editing mobile app'],
     buyers: 'AI tool makers, ecommerce service providers and app developers.',
     points: [
@@ -427,14 +457,16 @@ export const domains = [
       { h: 'Pairs with JpgSize.com', t: 'Both image tool names are available together.' },
     ],
     faq: [
-      { q: 'Is PicCeaner.com spelled correctly?', a: 'The domain is spelled P-I-C-C-E-A-N-E-R. It reads as “pic cleaner” and is distinct enough to brand as its own product name.' },
-      { q: 'What product fits PicCeaner.com?', a: 'An AI photo clean up tool: background removal, object removal, noise and blur reduction for ecommerce and social media.' },
+      { q: 'How is PicCleaner.com spelled?', a: 'P-I-C-C-L-E-A-N-E-R: “pic” and “cleaner” joined, with a double C where the two words meet.' },
+      { q: 'What product fits PicCleaner.com?', a: 'An AI photo clean up tool: background removal, object removal, noise and blur reduction for ecommerce and social media.' },
     ],
     keywords: ['photo cleaner', 'background remover', 'ai photo editor', 'image tool'],
   },
   {
     name: 'DnHow.com',
     cat: 'tools',
+    est: [200, 800],
+    registered: '2026-01-23',
     kind: 'Brandable',
     tagline: 'Five letters for domain name know how.',
     meaning: 'DN is the industry shorthand for domain names; “how” promises guides and answers.',
@@ -456,6 +488,8 @@ export const domains = [
   {
     name: 'FreelanceFront.com',
     cat: 'work',
+    est: [500, 2000],
+    registered: '2012-01-31',
     kind: 'Two word brand',
     tagline: 'The front page for freelancers.',
     meaning: 'Freelance plus front: the front line, the front page, or a storefront for independent workers.',
@@ -477,6 +511,7 @@ export const domains = [
   {
     name: 'Feelance.com.pk',
     cat: 'work',
+    est: [100, 400],
     kind: 'Brandable',
     tagline: 'A soft twist on freelance, for Pakistan.',
     meaning: 'A brandable close to “freelance”, with “feel” in front: work that feels free.',

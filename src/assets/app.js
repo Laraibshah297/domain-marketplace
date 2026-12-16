@@ -95,6 +95,7 @@
         const okQ = !term || r.dataset.search.includes(term);
         r.hidden = !(okF && okQ); if (!r.hidden) n++;
       });
+      d.querySelectorAll('[data-group]').forEach((g) => (g.hidden = !g.querySelector('.row:not([hidden])')));
       count.textContent = n === 1 ? '1 name shown' : n + ' names shown';
       empty.hidden = n !== 0;
     };

@@ -25,6 +25,10 @@ const nameHtml = (name) => { const [b, t] = split(name); return `${esc(b)}<span 
 const tldOf = (name) => split(name)[1].slice(1).toLowerCase();
 const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…');
 
+const usd = (n) => '$' + n.toLocaleString('en-US');
+const estText = (d) => `${usd(d.est[0])} to ${usd(d.est[1])}`;
+const ageText = (d) => { if (!d.registered) return ''; const y = (Date.parse(TODAY) - Date.parse(d.registered)) / 3.15576e10; return y < 1 ? 'Under 1 year' : `${Math.floor(y)} year${Math.floor(y) > 1 ? 's' : ''}`; };
+const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const D = domains.map((d) => ({ ...d, slug: slugOf(d.name), tld: tldOf(d.name), len: split(d.name)[0].length }));
 const bySlug = Object.fromEntries(D.map((d) => [d.slug, d]));
 const tldCounts = D.reduce((a, d) => ((a[d.tld] = (a[d.tld] || 0) + 1), a), {});
@@ -37,6 +41,7 @@ const general = [
   { q: 'How are .pk and .com.pk domains transferred?', a: 'Pakistani domains are managed by PKNIC. After payment, the ownership change is filed with PKNIC so the domain is registered in your name. The owner guides you through each step.' },
   { q: 'How are .com domains transferred?', a: 'A .com is moved to the registrar account of your choice with an authorisation code, or pushed directly if you use the same registrar. You control it from that moment.' },
   { q: 'Can I pay in Pakistani rupees?', a: 'Yes. You can make an offer in PKR, USD, EUR, GBP, AED or SAR.' },
+  { q: 'How are the estimated values calculated?', a: 'Each range is our own estimate, based on length, extension, whether the name is a dictionary word or a brandable, its age and the size of the market it fits. It is a guide for buyers, not a certified appraisal or a list price, and offers below or above the range are welcome.' },
   { q: 'Can I buy several domains together?', a: 'Yes. Name every domain you want in the message field of the offer form, and the owner can price them as one bundle.' },
 ];
 const domainFaq = (d) => [
@@ -65,7 +70,7 @@ const header = (rel, current) => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">SM</span><span>${esc(site.shortName)} <small>domains for sale</small></span></a>
+    <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">${esc(site.mark)}</span><span>${esc(site.name)} <small>${D.length} names for sale</small></span></a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="${L(rel)}#portfolio">Portfolio</a>
       <a class="link" href="${L(rel, 'how-it-works/')}"${current === 'how' ? ' aria-current="page"' : ''}>How it works</a>
@@ -78,21 +83,32 @@ const header = (rel, current) => `
 const footer = (rel) => `
 <footer class="ftr">
   <div class="wrap">
-    <div>
-      <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">SM</span><span>${esc(site.name)}</span></a>
-      <p class="legal">${D.length} domain names sold directly by the owner in ${esc(site.location)}. Names that refer to people or works are not affiliated with them.</p>
+    <div class="ftr-top">
+      <div class="ftr-about">
+        <p>${D.length} premium .pk, .com.pk and .com domain names, sold directly by the owner. No broker, no commission, every name open to offers.</p>
+        ${btn('Make an offer', { cls: 'on-field', attrs: 'data-offer="" aria-haspopup="dialog"' })}
+      </div>
+      <nav class="ftr-cols" aria-label="Footer">
+        <div><h2>Categories</h2><ul>${catKeys.map((c) => `<li><a href="${L(rel, `category/${c}/`)}">${esc(categories[c].label)}<span>${catCounts[c]}</span></a></li>`).join('')}</ul></div>
+        <div><h2>Popular names</h2><ul>${['Lend.pk', 'No1.com.pk', 'T20.com.pk', 'Ghost.pk', 'Cynur.com', 'FreelanceFront.com'].map((n) => `<li><a href="${L(rel, `domains/${slugOf(n)}/`)}">${esc(n)}</a></li>`).join('')}</ul></div>
+        <div><h2>Buying</h2><ul>
+          <li><a href="${L(rel)}#portfolio">All domains</a></li>
+          <li><a href="${L(rel, 'how-it-works/')}">How it works</a></li>
+          <li><a href="${L(rel, 'faq/')}">FAQ</a></li>
+          <li><a href="#offer" data-offer="">Make an offer</a></li>
+        </ul></div>
+        <div><h2>Contact</h2><ul>
+          <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
+          ${site.whatsapp ? `<li><a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">WhatsApp</a></li>` : ''}
+          <li><span class="ftr-plain">Based in ${esc(site.location)}, selling worldwide</span></li>
+        </ul></div>
+      </nav>
     </div>
-    <div><h2>Browse</h2><ul>
-      <li><a href="${L(rel)}#portfolio">All domains</a></li>
-      <li><a href="${L(rel, 'how-it-works/')}">How it works</a></li>
-      <li><a href="${L(rel, 'faq/')}">FAQ</a></li>
-      <li><a href="${rel}sitemap.xml">Sitemap</a></li>
-    </ul></div>
-    <div><h2>Contact</h2><ul>
-      <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
-      ${site.whatsapp ? `<li><a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">WhatsApp</a></li>` : ''}
-      <li><a href="#offer" data-offer="">Make an offer</a></li>
-    </ul></div>
+    <div class="ftr-word" aria-hidden="true" data-word="${esc(site.name)}"></div>
+    <div class="ftr-bottom">
+      <p>© ${new Date().getFullYear()} ${esc(site.name)}. Estimated values are guides, not appraisals. Names that refer to people or works are not affiliated with them.</p>
+      <ul><li><a href="${rel}sitemap.xml">Sitemap</a></li><li><a href="${rel}llms.txt">llms.txt</a></li><li><a href="${rel}domains.json">Data feed</a></li></ul>
+    </div>
   </div>
 </footer>`;
 
@@ -187,18 +203,24 @@ const steps = `
 
 /* ---------- home ---------- */
 const tldLabel = { pk: '.pk', 'com.pk': '.com.pk', com: '.com' };
+const rowHtml = (rel, d) => `
+    <li class="row" data-tld="${d.tld}" data-cat="${d.cat}" data-search="${esc([d.name, categories[d.cat].label, d.kind, ...d.keywords, ...d.uses].join(' ').toLowerCase())}">
+      <a class="row-name" href="${L(rel, `domains/${d.slug}/`)}"><span>${nameHtml(d.name)}</span></a>
+      <p class="row-meta"><b>Est. ${estText(d)}</b>${esc(d.kind)}, ${d.len} letters${d.registered ? `, ${ageText(d).toLowerCase()} old` : ''}<span class="row-tag">${esc(d.tagline)}</span></p>
+      ${offerBtn(d.name, 'Make offer', 'small ghost')}
+    </li>`;
+const catKeys = Object.keys(categories);
 const home = () => {
   const rel = '';
-  const rows = D.map((d) => `
-    <li class="row" data-tld="${d.tld}" data-cat="${d.cat}" data-search="${esc([d.name, categories[d.cat], d.kind, ...d.keywords, ...d.uses].join(' ').toLowerCase())}">
-      <a class="row-name" href="${L(rel, `domains/${d.slug}/`)}"><span>${nameHtml(d.name)}</span></a>
-      <p class="row-meta"><b>${esc(categories[d.cat])}</b>${esc(d.kind)}, ${d.len} letters<span class="row-tag">${esc(d.tagline)}</span></p>
-      ${offerBtn(d.name, 'Make offer', 'small ghost')}
-    </li>`).join('');
+  const groups = catKeys.map((c) => `
+  <section class="group" data-group="${c}" aria-labelledby="g-${c}">
+    <div class="group-head"><h3 id="g-${c}"><a href="${L(rel, `category/${c}/`)}">${esc(categories[c].label)}</a></h3><p>${esc(categories[c].blurb)}</p><span class="group-n">${catCounts[c]} ${catCounts[c] > 1 ? 'names' : 'name'}</span></div>
+    <ul class="index">${D.filter((d) => d.cat === c).map((d) => rowHtml(rel, d)).join('')}</ul>
+  </section>`).join('');
   const chips = [
     ['all', 'All', D.length],
     ...['pk', 'com.pk', 'com'].map((t) => [t, tldLabel[t], tldCounts[t]]),
-    ...Object.keys(categories).map((c) => [c, categories[c], catCounts[c]]),
+    ...catKeys.map((c) => [c, categories[c].label, catCounts[c]]),
   ].map(([k, l, n]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${k === 'all'}">${esc(l)}<span class="n">${n}</span></button>`).join('');
   const order = ['Lend.pk', 'No1.com.pk', 'Ghost.pk', 'Cynur.com', 'T20.com.pk', 'Intelligent.pk', 'Claim.pk', 'Song.com.pk', 'AnalyzeUrl.com', 'Horror.pk', 'Borrow.pk', 'Readers.pk', 'DnHow.com', 'JpgSize.com', 'EncryptMint.com', 'FreelanceFront.com', 'Purisrar.com', 'RevenueHarbor.com'];
   const names = order.map((n) => D.find((d) => d.name === n)).map((d) => ({ name: d.name, href: L(rel, `domains/${d.slug}/`) }));
@@ -224,12 +246,12 @@ const home = () => {
 </section>
 
 <section class="sec wrap" id="portfolio" aria-labelledby="pf">
-  <div class="sec-head"><h2 id="pf">The portfolio</h2><p>Filter by extension or industry, or search for what you plan to build. Open a name to see what it suits and who it is for.</p></div>
+  <div class="sec-head"><h2 id="pf">The portfolio, by category</h2><p>${catKeys.length} categories, ${D.length} names. Filter by extension or category, or search for what you plan to build. Each name shows our estimated value range.</p></div>
   <div class="filters" role="group" aria-label="Filter domains">${chips}
     <label class="search"><span class="sr">Search domains</span>${icons.search}<input id="q" type="search" placeholder="Search: loan, music, AI…" autocomplete="off"></label>
   </div>
   <p class="count" data-count aria-live="polite">${D.length} names shown</p>
-  <ul class="index" data-index>${rows}</ul>
+  <div data-index>${groups}</div>
   <p class="empty" data-empty hidden>No name matches that search. Try a broader word, or <a href="#offer" data-offer="">ask the owner</a> directly.</p>
 </section>
 
@@ -284,7 +306,7 @@ const domainPage = (d) => {
   const ext = '.' + d.tld;
   const body = `
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol>
-  <li><a href="${L(rel)}">Home</a></li><li><a href="${L(rel)}#portfolio">Domains</a></li><li aria-current="page">${esc(d.name)}</li>
+  <li><a href="${L(rel)}">Home</a></li><li><a href="${L(rel, `category/${d.cat}/`)}">${esc(categories[d.cat].label)}</a></li><li aria-current="page">${esc(d.name)}</li>
 </ol></nav>
 <section class="dhero wrap" aria-labelledby="h1">
   <p class="kind"><i aria-hidden="true"></i>For sale. Open to offers.</p>
@@ -305,7 +327,9 @@ const domainPage = (d) => {
       <dt>Extension</dt><dd>${esc(ext)}</dd>
       <dt>Length</dt><dd>${d.len} characters</dd>
       <dt>Type</dt><dd>${esc(d.kind)}</dd>
-      <dt>Industry</dt><dd>${esc(categories[d.cat])}</dd>
+      <dt>Category</dt><dd><a href="${L(rel, `category/${d.cat}/`)}">${esc(categories[d.cat].label)}</a></dd>
+      <dt>Estimated value</dt><dd>${estText(d)}</dd>
+      ${d.registered ? `<dt>Registered</dt><dd>${fmtDate(d.registered)}</dd><dt>Domain age</dt><dd>${ageText(d)}</dd>` : `<dt>Registry</dt><dd>PKNIC (Pakistan)</dd>`}
       <dt>Price</dt><dd>Open to offers</dd>
       <dt>Payment</dt><dd>Escrow or agreed method</dd>
       <dt>Transfer</dt><dd>${d.tld === 'com' ? 'Registrar push or transfer' : 'Via PKNIC'}</dd>
@@ -318,6 +342,9 @@ const domainPage = (d) => {
         <ul class="uses">${d.uses.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></section>
       <section aria-labelledby="why"><h2 id="why">Why this name works</h2>
         <ul class="points">${d.points.map((p) => `<li><h3>${esc(p.h)}</h3><p>${esc(p.t)}</p></li>`).join('')}</ul></section>
+      <section aria-labelledby="val"><h2 id="val">What is ${esc(d.name)} worth?</h2>
+        <p class="est"><span>Estimated value</span><strong>${estText(d)}</strong></p>
+        <p>Our estimate for ${esc(d.name)} is ${estText(d)}. It weighs the ${d.len} character length, the .${esc(d.tld)} extension, that it is a ${esc(d.kind.toLowerCase())}${d.registered ? `, its registration in ${d.registered.slice(0, 4)}` : ''} and demand in the ${esc(categories[d.cat].label)} market. It is a guide, not a certified appraisal or a list price: offers below or above the range are welcome.</p></section>
       <section aria-labelledby="who"><h2 id="who">Who should buy it</h2><p>${esc(d.buyers)}</p>
         <p>Ready to talk price? ${'<a href="#offer" data-offer="' + esc(d.name) + '">Make an offer on ' + esc(d.name) + '</a>'}. You can also read <a href="${L(rel, 'how-it-works/')}">how payment and transfer work</a>.</p></section>
       <section aria-labelledby="dfaq"><h2 id="dfaq">${esc(d.name)} questions</h2>${faqBlock(faqs)}</section>
@@ -336,17 +363,38 @@ const domainPage = (d) => {
 </section>`;
   const dock = `<aside class="dock" aria-label="Make an offer"><b>${esc(d.name)}</b>${offerBtn(d.name, 'Make offer', 'small on-field')}</aside>`;
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'Product', '@id': abs(path + '#product'), name: d.name, description: d.summary, url: abs(path), image: abs(`og/${d.slug}.png`), category: `Domain names > ${categories[d.cat]}`, sku: d.name.toLowerCase(), brand: { '@type': 'Brand', name: d.name },
+    { '@context': 'https://schema.org', '@type': 'Product', '@id': abs(path + '#product'), name: d.name, description: d.summary, url: abs(path), image: abs(`og/${d.slug}.png`), category: `Domain names > ${categories[d.cat].label}`, sku: d.name.toLowerCase(), brand: { '@type': 'Brand', name: d.name },
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Extension', value: ext },
         { '@type': 'PropertyValue', name: 'Length', value: d.len },
         { '@type': 'PropertyValue', name: 'Type', value: d.kind },
       ],
       offers: { '@type': 'Offer', url: abs(path), availability: 'https://schema.org/InStock', businessFunction: 'http://purl.org/goodrelations/v1#Sell', seller: { '@id': abs('#org') }, description: 'Open to offers. No fixed list price.' } },
-    crumbSchema([['Home', ''], ['Domains', '#portfolio'], [d.name, path]]),
+    crumbSchema([['Home', ''], [categories[d.cat].label, `category/${d.cat}/`], [d.name, path]]),
     faqSchema(faqs),
   ];
   write(`${path}index.html`, page({ rel, path, title: `${d.name} domain for sale: make an offer | ${site.name}`, desc: clip(d.summary), og: `og/${d.slug}.png`, body, schema, preset: d.name, dock }));
+};
+
+/* ---------- category pages ---------- */
+const catPage = (c) => {
+  const rel = '../../';
+  const path = `category/${c}/`;
+  const list = D.filter((d) => d.cat === c);
+  const others = catKeys.filter((k) => k !== c);
+  const body = `
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="${L(rel)}">Home</a></li><li><a href="${L(rel)}#portfolio">Categories</a></li><li aria-current="page">${esc(categories[c].label)}</li></ol></nav>
+<section class="page-hero wrap"><h1>${esc(categories[c].label)} domains for sale</h1><p>${esc(categories[c].blurb)} ${list.length} ${list.length > 1 ? 'names' : 'name'}, each open to offers.</p></section>
+<section class="sec wrap" style="padding-top:24px" aria-label="Domains"><ul class="index">${list.map((d) => rowHtml(rel, d)).join('')}</ul></section>
+<section class="sec wrap" style="padding-top:0" aria-labelledby="oc">
+  <div class="sec-head"><h2 id="oc">Other categories</h2><p>Browse the rest of the portfolio.</p></div>
+  <ul class="related">${others.map((k) => `<li><a href="${L(rel, `category/${k}/`)}"><strong>${esc(categories[k].label)}</strong><span>${catCounts[k]} ${catCounts[k] > 1 ? 'names' : 'name'}: ${D.filter((d) => d.cat === k).map((d) => d.name).join(', ')}</span></a></li>`).join('')}</ul>
+</section>`;
+  const schema = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${categories[c].label} domains for sale`, url: abs(path), mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`domains/${d.slug}/`), name: d.name })) } },
+    crumbSchema([['Home', ''], [categories[c].label, path]]),
+  ];
+  write(`${path}index.html`, page({ rel, path, title: `${categories[c].label} domains for sale | ${site.name}`, desc: clip(`${categories[c].blurb} Browse ${list.map((d) => d.name).join(', ')}. Make an offer on any name.`), og: 'og/home.png', body, schema }));
 };
 
 /* ---------- inner pages ---------- */
@@ -398,10 +446,10 @@ const notFound = () => {
 
 /* ---------- machine readable files ---------- */
 const files = () => {
-  const urls = ['', 'how-it-works/', 'faq/', ...D.map((d) => `domains/${d.slug}/`)];
+  const urls = ['', 'how-it-works/', 'faq/', ...catKeys.map((c) => `category/${c}/`), ...D.map((d) => `domains/${d.slug}/`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.startsWith('domains') ? 'monthly' : 'weekly'}</changefreq><priority>${u === '' ? '1.0' : u.startsWith('domains') ? '0.8' : '0.5'}</priority></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.startsWith('domains') ? 'monthly' : 'weekly'}</changefreq><priority>${u === '' ? '1.0' : u.startsWith('domains') || u.startsWith('category') ? '0.8' : '0.5'}</priority></url>`).join('\n')}
 </urlset>
 `);
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot'];
@@ -419,8 +467,9 @@ Sitemap: ${abs('sitemap.xml')}
 
 ${D.length} domain names are for sale directly from the owner in ${site.location}. There are no fixed prices: buyers make an offer through the form on each domain page, in ${site.currencies.join(', ')}. Payment can go through Escrow.com. .pk and .com.pk domains are transferred through PKNIC; .com domains through a registrar push or transfer.
 
-## Domains for sale
-${D.map((d) => `- [${d.name}](${abs(`domains/${d.slug}/`)}): ${d.tagline} Best for: ${d.uses.slice(0, 2).join('; ')}.`).join('\n')}
+## Domains for sale, by category
+Estimated values are the seller's own guide ranges in USD, not appraisals or list prices.
+${catKeys.map((c) => `\n### [${categories[c].label}](${abs(`category/${c}/`)})\n` + D.filter((d) => d.cat === c).map((d) => `- [${d.name}](${abs(`domains/${d.slug}/`)}): ${d.tagline} Best for: ${d.uses.slice(0, 2).join('; ')}. Estimated value ${estText(d)}.`).join('\n')).join('\n')}
 
 ## How to buy
 - [How it works](${abs('how-it-works/')}): offer, agree the price, pay through escrow, transfer.
@@ -438,7 +487,7 @@ ${site.description}
 ${D.map((d) => `## ${d.name}
 URL: ${abs(`domains/${d.slug}/`)}
 Status: for sale, open to offers
-Extension: .${d.tld} | Length: ${d.len} characters | Type: ${d.kind} | Industry: ${categories[d.cat]}
+Extension: .${d.tld} | Length: ${d.len} characters | Type: ${d.kind} | Category: ${categories[d.cat].label} | Estimated value: ${estText(d)} (guide, not an appraisal)${d.registered ? ` | Registered: ${d.registered}` : ''}
 
 ${d.summary}
 
@@ -454,10 +503,10 @@ ${domainFaq(d).map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
 ## Buying questions
 ${general.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
 `);
-  write('domains.json', JSON.stringify({ seller: site.name, url: abs(''), pricing: 'Open to offers', currencies: site.currencies, domains: D.map((d) => ({ name: d.name, url: abs(`domains/${d.slug}/`), extension: '.' + d.tld, length: d.len, type: d.kind, industry: categories[d.cat], summary: d.summary, uses: d.uses })) }, null, 2));
+  write('domains.json', JSON.stringify({ seller: site.name, url: abs(''), pricing: 'Open to offers', currencies: site.currencies, domains: D.map((d) => ({ name: d.name, url: abs(`domains/${d.slug}/`), extension: '.' + d.tld, length: d.len, type: d.kind, category: categories[d.cat].label, estimatedValueUSD: { low: d.est[0], high: d.est[1] }, registered: d.registered || null, summary: d.summary, uses: d.uses })) }, null, 2));
   write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.shortName, start_url: '/', display: 'standalone', background_color: '#EFEFEC', theme_color: '#EFEFEC', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 };
 
-home(); D.forEach(domainPage); faqPage(); howPage(); notFound(); files();
-console.log(`Built ${D.length + 4} pages into dist/ ${PREVIEW ? '(preview links)' : ''}`);
+home(); D.forEach(domainPage); catKeys.forEach(catPage); faqPage(); howPage(); notFound(); files();
+console.log(`Built ${D.length + 5 + Object.keys(categories).length} pages into dist/ ${PREVIEW ? '(preview links)' : ''}`);

@@ -1,7 +1,8 @@
 // Site settings. Everything marked TODO must be replaced by the owner before going live.
 export const site = {
-  name: 'Shah Mart Domains',                 // TODO: brand name shown in the header and titles
-  shortName: 'Shah Mart',
+  name: 'Domain Marketplace',
+  shortName: 'Domain Marketplace',
+  mark: 'DM',
   // Production URL (canonical, sitemap, OG, schema). Set SITE_URL in the host's env, or it falls back to
   // Vercel's production domain, then to the placeholder.
   url: process.env.SITE_URL
