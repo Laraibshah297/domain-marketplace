@@ -4,10 +4,10 @@
 export const categories = {
   finance: { label: 'Finance & fintech', blurb: 'Lending, insurance claims and revenue names for banks, NBFCs and fintech apps.' },
   tech: { label: 'AI & technology', blurb: 'Brandable and dictionary names for AI, cloud, crypto and security products.' },
-  tools: { label: 'Web tools & SaaS', blurb: 'Exact match names for online tools people search for every day.' },
+  tools: { label: 'Web tools & SaaS', blurb: 'Exact-match names for online tools people search for every day.' },
   urdu: { label: 'Urdu fiction & stories', blurb: 'Urdu words and phrases loved by readers of mystery, spy and detective fiction.' },
   media: { label: 'Entertainment & media', blurb: 'Genre and media words for music, horror, books and streaming.' },
-  short: { label: 'Short & sports', blurb: 'Three character names that fit on a scoreboard, a jersey or an app icon.' },
+  short: { label: 'Short & sports', blurb: 'Three-character names that fit on a scoreboard, a jersey or an app icon.' },
   work: { label: 'Freelance & jobs', blurb: 'Names for gig platforms, job boards and freelancer communities.' },
 };
 
@@ -20,16 +20,16 @@ export const domains = [
     tagline: 'One verb that is the whole lending business, on the national extension.',
     meaning: '"Lend" is the core verb of credit: giving money or goods on the promise they come back.',
     summary:
-      'Lend.pk is a four letter, one word .pk domain for sale. It names exactly what a digital lender, microfinance app or buy now pay later service does, which makes it easy to say on radio, easy to type on a phone and hard for a competitor to match.',
-    uses: ['Digital lending or nano loan app', 'Microfinance bank product line', 'Buy now pay later checkout', 'Peer to peer lending marketplace'],
+      'Lend.pk is a four-letter, one-word .pk domain for sale. It names exactly what a digital lender, microfinance app or buy now, pay later service does, which makes it easy to say on radio, easy to type on a phone and hard for a competitor to match.',
+    uses: ['Digital lending or nano-loan app', 'Microfinance bank product line', 'Buy now, pay later checkout', 'Peer-to-peer lending marketplace'],
     buyers: 'Fintechs, NBFCs, microfinance banks and payment startups entering Pakistan.',
     points: [
-      { h: 'The category in one word', t: 'Customers searching for loans already think in this word. The name needs no explanation and no tagline.' },
-      { h: 'Built for mobile first users', t: 'Four letters before the dot. Fast to type on a phone keyboard and simple to read aloud in Urdu or English ads.' },
+      { h: 'The category in one-word', t: 'Customers searching for loans already think in this word. The name needs no explanation and no tagline.' },
+      { h: 'Built for mobile-first users', t: 'Four letters before the dot. Fast to type on a phone keyboard and simple to read aloud in Urdu or English ads.' },
       { h: 'Local trust signal', t: 'A .pk extension tells borrowers the service operates in Pakistan, which matters for a regulated product.' },
     ],
     faq: [
-      { q: 'Who is Lend.pk best suited for?', a: 'A licensed lender, NBFC, microfinance bank or fintech that wants a short consumer brand for loans, credit lines or buy now pay later in Pakistan.' },
+      { q: 'Who is Lend.pk best suited for?', a: 'A licensed lender, NBFC, microfinance bank or fintech that wants a short consumer brand for loans, credit lines or buy now, pay later in Pakistan.' },
       { q: 'Can Lend.pk be used alongside an existing brand?', a: 'Yes. Many lenders use a short category domain as a campaign or product URL that redirects to the main site, or as the name of a new app.' },
     ],
     keywords: ['loan', 'lending', 'fintech', 'microfinance', 'bnpl', 'credit'],
@@ -42,19 +42,19 @@ export const domains = [
     tagline: 'The customer side of credit, in six letters.',
     meaning: '"Borrow" is what the customer does: take something now and return it later.',
     summary:
-      'Borrow.pk is a one word .pk domain for sale that speaks from the customer’s side of a loan. It suits lending apps, salary advance products and rental or sharing platforms that want a plain, honest name people already use in conversation.',
-    uses: ['Consumer loan or salary advance app', 'Loan comparison website', 'Rent and borrow marketplace for tools or gear', 'Student or education financing'],
-    buyers: 'Lenders, loan comparison sites and sharing economy startups.',
+      'Borrow.pk is a one-word .pk domain for sale that speaks from the customer’s side of a loan. It suits lending apps, salary-advance products and rental or sharing platforms that want a plain, honest name people already use in conversation.',
+    uses: ['Consumer loan or salary-advance app', 'Loan comparison website', 'Rent and borrow marketplace for tools or gear', 'Student or education financing'],
+    buyers: 'Lenders, loan comparison sites and sharing-economy startups.',
     points: [
       { h: 'Written in the user’s voice', t: 'People say “I want to borrow”, not “I want to access credit”. The name matches the search and the thought.' },
-      { h: 'Pairs with Lend.pk', t: 'Both sides of the same transaction are in this portfolio, so a buyer can secure the pair for a two sided marketplace.' },
+      { h: 'Pairs with Lend.pk', t: 'Both sides of the same transaction are in this portfolio, so a buyer can secure the pair for a two-sided marketplace.' },
       { h: 'Wider than money', t: 'Borrowing books, cars, cameras or tools also fits, which keeps the brand open if the business grows.' },
     ],
     faq: [
-      { q: 'Is Borrow.pk only for loan businesses?', a: 'No. It fits any service where something is taken and returned, including rental and peer to peer sharing platforms.' },
+      { q: 'Is Borrow.pk only for loan businesses?', a: 'No. It fits any service where something is taken and returned, including rental and peer-to-peer sharing platforms.' },
       { q: 'Can I buy Borrow.pk and Lend.pk together?', a: 'Yes. Mention both names in your offer and the pair can be priced as one deal.' },
     ],
-    keywords: ['borrow', 'loan', 'salary advance', 'rental', 'sharing'],
+    keywords: ['borrow', 'loan', 'salary-advance', 'rental', 'sharing'],
   },
   {
     name: 'Claim.pk',
@@ -64,7 +64,7 @@ export const domains = [
     tagline: 'Five letters for insurance, refunds and rewards.',
     meaning: '"Claim" means to ask for what you are owed: an insurance payout, a refund, a prize or a right.',
     summary:
-      'Claim.pk is a five letter dictionary word .pk domain for sale. It works for insurance and takaful claim filing, travel and delivery refunds, cashback and rewards programmes, or a legal help service, wherever people go to get what they are owed.',
+      'Claim.pk is a five-letter dictionary word .pk domain for sale. It works for insurance and takaful claim filing, travel and delivery refunds, cashback and rewards programmes, or a legal help service, wherever people go to get what they are owed.',
     uses: ['Insurance or takaful claims portal', 'Refund and compensation service', 'Cashback, voucher or prize redemption', 'Legal claims help and documentation'],
     buyers: 'Insurers, takaful operators, insurtechs, loyalty platforms and legal tech.',
     points: [
@@ -83,12 +83,12 @@ export const domains = [
     cat: 'finance',
     est: [500, 1500],
     registered: '2026-01-23',
-    kind: 'Two word brand',
+    kind: 'Two-word brand',
     tagline: 'A calm, safe place for money to land.',
     meaning: 'Revenue plus harbor: the place where income arrives and is kept safe.',
     summary:
-      'RevenueHarbor.com is a two word .com domain for sale. The harbor image suggests safety and arrival, which suits revenue operations software, payment reconciliation, accounting services and treasury tools for growing companies.',
-    uses: ['Revenue operations or billing SaaS', 'Payments reconciliation platform', 'Accounting or bookkeeping firm', 'Revenue based financing fund'],
+      'RevenueHarbor.com is a two-word .com domain for sale. The harbor image suggests safety and arrival, which suits revenue operations software, payment reconciliation, accounting services and treasury tools for growing companies.',
+    uses: ['Revenue operations or billing SaaS', 'Payments reconciliation platform', 'Accounting or bookkeeping firm', 'Revenue-based financing fund'],
     buyers: 'B2B SaaS founders, finance teams, agencies and investment funds.',
     points: [
       { h: 'Global .com', t: 'The extension that buyers, investors and procurement teams expect from a B2B finance product.' },
@@ -96,7 +96,7 @@ export const domains = [
       { h: 'Clear to a CFO', t: '“Revenue” tells a finance buyer what the product touches before they open the site.' },
     ],
     faq: [
-      { q: 'What products fit RevenueHarbor.com?', a: 'Revenue operations, subscription billing, payments reconciliation, cash management and revenue based financing all fit the name.' },
+      { q: 'What products fit RevenueHarbor.com?', a: 'Revenue operations, subscription billing, payments reconciliation, cash management and revenue-based financing all fit the name.' },
       { q: 'Is RevenueHarbor.com spelled with the American “harbor”?', a: 'Yes, the domain uses the American spelling, which is the more common search spelling for software.' },
     ],
     keywords: ['revenue operations', 'revops', 'billing', 'saas', 'treasury'],
@@ -106,11 +106,11 @@ export const domains = [
     cat: 'tech',
     est: [500, 1500],
     kind: 'Dictionary word',
-    tagline: 'A one word promise for AI, education and smart products.',
+    tagline: 'A one-word promise for AI, education and smart products.',
     meaning: '"Intelligent" means able to learn, understand and decide. It is also the word buyers use for AI products.',
     summary:
-      'Intelligent.pk is a one word .pk domain for sale. It fits an AI company, a tutoring or test prep platform, smart home and IoT products, or a business intelligence consultancy that wants a confident national brand.',
-    uses: ['AI products or AI consultancy', 'Online tutoring and test prep', 'Smart home and IoT devices', 'Business intelligence and analytics'],
+      'Intelligent.pk is a one-word .pk domain for sale. It fits an AI company, a tutoring or test-prep platform, smart-home and IoT products, or a business intelligence consultancy that wants a confident national brand.',
+    uses: ['AI products or AI consultancy', 'Online tutoring and test-prep', 'Smart-home and IoT devices', 'Business intelligence and analytics'],
     buyers: 'AI startups, edtech platforms, electronics brands and consultancies.',
     points: [
       { h: 'The word of the decade', t: 'Artificial intelligence made this adjective part of everyday product language, in Pakistan as everywhere else.' },
@@ -121,18 +121,18 @@ export const domains = [
       { q: 'Is Intelligent.pk good for an AI startup?', a: 'Yes. It is a complete English word tied to artificial intelligence, on the extension Pakistani users trust for local services.' },
       { q: 'Can education businesses use Intelligent.pk?', a: 'Yes. Tutoring, test preparation and learning apps often use “intelligent” to describe adaptive learning.' },
     ],
-    keywords: ['ai', 'artificial intelligence', 'edtech', 'smart home', 'analytics'],
+    keywords: ['ai', 'artificial intelligence', 'edtech', 'smart-home', 'analytics'],
   },
   {
     name: 'No1.com.pk',
     cat: 'short',
     est: [800, 2500],
-    kind: 'Ultra short',
+    kind: 'Ultra-short',
     tagline: 'Three characters that say “the best” in any language.',
     meaning: '"No1" is the universal shorthand for number one: first place, top choice, the leader.',
     summary:
-      'No1.com.pk is a three character .com.pk domain for sale. Very short names are rare, and “No1” is understood by every customer without translation, which makes it suit a retail brand, a top ten review site, a marketplace or a loyalty programme.',
-    uses: ['Retail or ecommerce brand', 'Rankings and best of reviews site', 'Marketplace or classifieds', 'Delivery or ride service'],
+      'No1.com.pk is a three-character .com.pk domain for sale. Very short names are rare, and “No1” is understood by every customer without translation, which makes it suit a retail brand, a top-ten review site, a marketplace or a loyalty programme.',
+    uses: ['Retail or ecommerce brand', 'Rankings and best-of reviews site', 'Marketplace or classifieds', 'Delivery or ride service'],
     buyers: 'Retailers, marketplaces, media publishers and consumer brands.',
     points: [
       { h: 'Three characters', t: 'Among the shortest names possible. Fits on packaging, delivery bikes, receipts and app icons.' },
@@ -140,7 +140,7 @@ export const domains = [
       { h: 'A built in claim', t: 'The name itself says “we are the first choice”, useful for advertising and recall.' },
     ],
     faq: [
-      { q: 'Why is a three character domain valuable?', a: 'Very short domains are limited in number, easy to remember and fit any marketing format, so they are sought after for consumer brands.' },
+      { q: 'Why is a three-character domain valuable?', a: 'Very short domains are limited in number, easy to remember and fit any marketing format, so they are sought after for consumer brands.' },
       { q: 'Is No1.com.pk written with the digit 1?', a: 'Yes. The domain is n, o and the digit 1, followed by .com.pk.' },
     ],
     keywords: ['number one', 'best', 'retail', 'marketplace', 'short domain'],
@@ -150,11 +150,11 @@ export const domains = [
     cat: 'tech',
     est: [300, 1000],
     registered: '2026-01-23',
-    kind: 'Two word brand',
+    kind: 'Two-word brand',
     tagline: 'Security and fresh value in one name.',
     meaning: 'Encrypt (to protect data) plus mint (to create new value, and something fresh).',
     summary:
-      'EncryptMint.com is a two word .com domain for sale. It joins encryption with minting, which fits crypto wallets, NFT and token platforms, secure payments, and privacy tools that want a fresh, technical sounding brand.',
+      'EncryptMint.com is a two-word .com domain for sale. It joins encryption with minting, which fits crypto wallets, NFT and token platforms, secure payments, and privacy tools that want a fresh, technical-sounding brand.',
     uses: ['Crypto wallet or exchange', 'Token or NFT minting platform', 'Encrypted file sharing', 'Secure payments API'],
     buyers: 'Web3 founders, security startups and payment companies.',
     points: [
@@ -176,7 +176,7 @@ export const domains = [
     tagline: 'Five letters for privacy, gaming or stories.',
     meaning: '"Ghost" is a spirit, and also slang for being invisible online or disappearing without a trace.',
     summary:
-      'Ghost.pk is a five letter one word .pk domain for sale. It suits a VPN or privacy app, a gaming clan or esports brand, a horror story channel, a ghost kitchen food brand or a ghostwriting service in Pakistan.',
+      'Ghost.pk is a five-letter, one-word .pk domain for sale. It suits a VPN or privacy app, a gaming clan or esports brand, a horror story channel, a ghost kitchen food brand or a ghostwriting service in Pakistan.',
     uses: ['VPN or private browsing app', 'Gaming or esports brand', 'Horror and paranormal content', 'Ghost kitchen or ghostwriting service'],
     buyers: 'Privacy apps, gaming communities, media creators and food delivery brands.',
     points: [
@@ -185,7 +185,7 @@ export const domains = [
       { h: 'Youth appeal', t: 'The word is part of internet slang, which helps with younger audiences in apps and games.' },
     ],
     faq: [
-      { q: 'What can Ghost.pk be used for?', a: 'Privacy and VPN apps, gaming and esports, horror content, ghost kitchens (delivery only restaurants) and ghostwriting services all fit.' },
+      { q: 'What can Ghost.pk be used for?', a: 'Privacy and VPN apps, gaming and esports, horror content, ghost kitchens (delivery-only restaurants) and ghostwriting services all fit.' },
       { q: 'Does Ghost.pk pair with Horror.pk?', a: 'Yes. Both names are in this portfolio and together suit a horror media network.' },
     ],
     keywords: ['vpn', 'privacy', 'gaming', 'horror', 'ghost kitchen'],
@@ -196,9 +196,9 @@ export const domains = [
     est: [500, 1500],
     kind: 'Dictionary word',
     tagline: 'The genre itself, on the national extension.',
-    meaning: '"Horror" is the genre of fear: films, stories, games and real life mysteries.',
+    meaning: '"Horror" is the genre of fear: films, stories, games and real-life mysteries.',
     summary:
-      'Horror.pk is a one word genre .pk domain for sale. Horror stories, dramas and podcasts have a large audience in Pakistan, and this name gives a publisher, streaming channel or game studio the category in one word.',
+      'Horror.pk is a one-word genre .pk domain for sale. Horror stories, dramas and podcasts have a large audience in Pakistan, and this name gives a publisher, streaming channel or game studio the category in one-word.',
     uses: ['Horror story and audiobook site', 'Streaming or YouTube channel brand', 'Horror games studio', 'Paranormal podcast or events'],
     buyers: 'Publishers, creators, podcasters and game studios.',
     points: [
@@ -222,11 +222,11 @@ export const domains = [
     meaning: '"Pur-israr" (پراسرار) means mysterious or full of secrets in Urdu.',
     summary:
       'Purisrar.com is a .com domain for sale built on the Urdu word for mysterious. It is a natural brand for Urdu mystery fiction, true crime and unexplained events, as a website, YouTube channel, podcast or digital magazine.',
-    uses: ['Urdu mystery and suspense stories', 'True crime and unexplained events channel', 'Podcast or audiobook brand', 'Digest style digital magazine'],
+    uses: ['Urdu mystery and suspense stories', 'True crime and unexplained events channel', 'Podcast or audiobook brand', 'Digest-style digital magazine'],
     buyers: 'Urdu publishers, YouTubers, podcasters and digital magazines.',
     points: [
       { h: 'Native word', t: 'Urdu speakers understand the name at once, and it carries the mood of classic digest fiction.' },
-      { h: 'Global .com', t: 'Reaches the Urdu speaking audience in Pakistan, India, the Gulf, the UK and North America.' },
+      { h: 'Global .com', t: 'Reaches the Urdu-speaking audience in Pakistan, India, the Gulf, the UK and North America.' },
       { h: 'Easy to brand', t: 'One word, one feeling. Works as a channel name, a logo and a hashtag.' },
     ],
     faq: [
@@ -249,7 +249,7 @@ export const domains = [
     buyers: 'Urdu publishers, audiobook producers and literary communities.',
     points: [
       { h: 'Rooted in a tradition', t: 'Urdu detective fiction has generations of readers, and this phrase is how they describe the genre.' },
-      { h: 'Exact match for searches', t: 'Readers search for “jasoosi” novels and stories by name, so the domain matches real queries.' },
+      { h: 'Exact-match for searches', t: 'Readers search for “jasoosi” novels and stories by name, so the domain matches real queries.' },
       { h: 'Pairs with the set', t: 'ImranSeries.com, MazharKaleem.com and Purisrar.com are also available for a full Urdu fiction site.' },
     ],
     faq: [
@@ -264,10 +264,10 @@ export const domains = [
     est: [300, 1000],
     registered: '2026-02-01',
     kind: 'Exact match',
-    tagline: 'An exact match name for fans of Urdu spy fiction.',
-    meaning: 'The name readers use when they search for the much loved Urdu spy novel genre.',
+    tagline: 'An exact-match name for fans of Urdu spy fiction.',
+    meaning: 'The name readers use when they search for the much-loved genre of Urdu spy novels.',
     summary:
-      'ImranSeries.com is an exact match .com domain for sale. Urdu spy novels are searched for by this phrase every day, and the name suits a fan community, reading list, review site, or a creator producing audio or video content about the genre.',
+      'ImranSeries.com is an exact-match .com domain for sale. Urdu spy novels are searched for by this phrase every day, and the name suits a fan community, reading list, review site, or a creator producing audio or video content about the genre.',
     uses: ['Fan community and reading guide', 'Book reviews and reading order lists', 'Audio drama or podcast about the genre', 'Bookstore landing page for the genre'],
     buyers: 'Urdu literature communities, booksellers and content creators.',
     points: [
@@ -312,7 +312,7 @@ export const domains = [
     tagline: 'A home for the people who read.',
     meaning: '"Readers" names the audience itself: people who read books, news and stories.',
     summary:
-      'Readers.pk is a one word .pk domain for sale. It names the audience every publisher wants, and suits an online bookstore, ebook app, book club, library service or news reading platform in Pakistan.',
+      'Readers.pk is a one-word .pk domain for sale. It names the audience every publisher wants, and suits an online bookstore, ebook app, book club, library service or news reading platform in Pakistan.',
     uses: ['Online bookstore', 'Ebook or audiobook app', 'Book club and reviews community', 'News and magazine reader'],
     buyers: 'Booksellers, publishers, edtech and media companies.',
     points: [
@@ -322,7 +322,7 @@ export const domains = [
     ],
     faq: [
       { q: 'What business suits Readers.pk?', a: 'An online bookstore, ebook or audiobook app, book club, library service or news reader for Pakistani audiences.' },
-      { q: 'Is Readers.pk good for an Urdu books store?', a: 'Yes. The domain works for any language of content, and pairs well with the Urdu fiction names in this portfolio.' },
+      { q: 'Is Readers.pk good for an Urdu bookstore?', a: 'Yes. The domain works for any language of content, and pairs well with the Urdu fiction names in this portfolio.' },
     ],
     keywords: ['books', 'bookstore', 'ebooks', 'book club', 'reading'],
   },
@@ -334,7 +334,7 @@ export const domains = [
     tagline: 'Four letters for music, lyrics and playlists.',
     meaning: '"Song" is the basic unit of music: what people stream, sing and search for.',
     summary:
-      'Song.com.pk is a four letter one word .com.pk domain for sale. It suits a music streaming service, lyrics site, karaoke app, ringtone or caller tune store, or a label that releases Pakistani music.',
+      'Song.com.pk is a four-letter, one-word .com.pk domain for sale. It suits a music streaming service, lyrics site, karaoke app, ringtone or caller tune store, or a label that releases Pakistani music.',
     uses: ['Music streaming or download service', 'Lyrics and translations site', 'Karaoke or singing app', 'Record label or artist platform'],
     buyers: 'Music platforms, labels, telcos and entertainment media.',
     points: [
@@ -352,11 +352,11 @@ export const domains = [
     name: 'T20.com.pk',
     cat: 'short',
     est: [1000, 3000],
-    kind: 'Ultra short',
+    kind: 'Ultra-short',
     tagline: 'The format Pakistan watches, in three characters.',
     meaning: '"T20" is Twenty20 cricket, the short format behind the biggest leagues and world cups.',
     summary:
-      'T20.com.pk is a three character .com.pk domain for sale. Twenty20 cricket draws some of the largest audiences in Pakistan, and the name suits live scores, fantasy cricket, sports news, a streaming partner or merchandise store.',
+      'T20.com.pk is a three-character .com.pk domain for sale. Twenty20 cricket draws some of the largest audiences in Pakistan, and the name suits live scores, fantasy cricket, sports news, a streaming partner or merchandise store.',
     uses: ['Live scores and match centre', 'Fantasy cricket or prediction game', 'Cricket news and highlights', 'Team merchandise store'],
     buyers: 'Sports media, fantasy platforms, broadcasters and sponsors.',
     points: [
@@ -379,17 +379,17 @@ export const domains = [
     tagline: 'A tool name that tells users exactly what to do.',
     meaning: 'Analyze plus URL: check any web address for SEO, speed, safety or links.',
     summary:
-      'AnalyzeUrl.com is an exact match .com domain for sale. It names the action users search for when checking a page, and suits an SEO audit tool, website speed test, phishing and safety checker, or link preview API.',
+      'AnalyzeUrl.com is an exact-match .com domain for sale. It names the action users search for when checking a page, and suits an SEO audit tool, website speed test, phishing and safety checker, or link preview API.',
     uses: ['SEO audit and page analysis tool', 'Phishing and malware URL scanner', 'Website speed and Core Web Vitals test', 'Link metadata or preview API'],
     buyers: 'SEO tool makers, security companies and developer tool startups.',
     points: [
       { h: 'Search intent in the name', t: 'People type “analyze url” when they want to check a page. The domain answers that query.' },
-      { h: 'Tool shaped', t: 'An input box and a result page is all the product needs to start ranking and earning.' },
+      { h: 'Tool shaped', t: 'An input box and a results page are all the product needs to start ranking and earning.' },
       { h: '.com for a global tool', t: 'Web tools serve users worldwide, so the global extension fits.' },
     ],
     faq: [
       { q: 'What kind of tool fits AnalyzeUrl.com?', a: 'SEO audits, page speed tests, link and metadata checks, or safety scanning for suspicious links.' },
-      { q: 'Why is an exact match domain useful for a free tool?', a: 'Free web tools grow through search. A domain that matches the query helps users recognise the result and remember the site.' },
+      { q: 'Why is an exact-match domain useful for a free tool?', a: 'Free web tools grow through search. A domain that matches the query helps users recognise the result and remember the site.' },
     ],
     keywords: ['url analyzer', 'seo audit', 'website checker', 'link scanner'],
   },
@@ -402,16 +402,16 @@ export const domains = [
     tagline: 'For a tool that resizes and compresses images.',
     meaning: 'JPG (the most common photo format) plus size: change or reduce image file size.',
     summary:
-      'JpgSize.com is an exact match .com domain for sale. People constantly need to resize or compress photos for forms, exams and uploads, and this name fits a free image resizer, compressor or converter with ad or premium revenue.',
+      'JpgSize.com is an exact-match .com domain for sale. People constantly need to resize or compress photos for forms, exams and uploads, and this name fits a free image resizer, compressor or converter with ad or premium revenue.',
     uses: ['Image resizer to KB or pixels', 'JPG compressor and converter', 'Photo size tool for online forms', 'Image optimisation API'],
     buyers: 'Tool site owners, SaaS developers and publishers.',
     points: [
       { h: 'Everyday need', t: 'Job portals, exam forms and visa applications ask for photos under a set size, so users look for this tool often.' },
-      { h: 'Exact match', t: 'Users search phrases like “jpg size reduce” and “jpg size in kb”. The domain matches.' },
+      { h: 'Exact-match', t: 'Users search phrases like “jpg size reduce” and “jpg size in kb”. The domain matches.' },
       { h: 'Pairs with PicCleaner.com', t: 'Two image tool names in one portfolio for a suite of photo utilities.' },
     ],
     faq: [
-      { q: 'What should be built on JpgSize.com?', a: 'A browser based image resizer and compressor that lets users set a target size in KB or pixels, plus format conversion.' },
+      { q: 'What should be built on JpgSize.com?', a: 'A browser-based image resizer and compressor that lets users set a target size in KB or pixels, plus format conversion.' },
       { q: 'How can a tool site on JpgSize.com make money?', a: 'Display ads, a paid tier for batch processing, or an API for developers are common models for image tools.' },
     ],
     keywords: ['jpg size', 'resize image', 'compress jpg', 'image size in kb'],
@@ -421,21 +421,21 @@ export const domains = [
     cat: 'tools',
     est: [500, 1800],
     registered: '2026-01-30',
-    kind: 'Two word brand',
-    tagline: 'A short, friendly name for a photo clean up tool.',
+    kind: 'Two-word brand',
+    tagline: 'A short, friendly name for a photo clean-up tool.',
     meaning: 'Pic (picture) plus cleaner: remove backgrounds, objects or noise from photos.',
     summary:
-      'PicCleaner.com is a two word .com domain for sale. It fits an AI photo tool that removes backgrounds, objects, watermarks or blur, or a photo editing app for sellers and creators.',
+      'PicCleaner.com is a two-word .com domain for sale. It fits an AI photo tool that removes backgrounds, objects, watermarks or blur, or a photo editing app for sellers and creators.',
     uses: ['AI background remover', 'Object and blemish removal tool', 'Photo enhancer for online sellers', 'Image editing mobile app'],
     buyers: 'AI tool makers, ecommerce service providers and app developers.',
     points: [
       { h: 'Reads as a tool', t: 'The name describes the result users want: a cleaner picture.' },
-      { h: 'AI photo boom', t: 'Background removal and photo clean up are among the most used AI tools for sellers and creators.' },
+      { h: 'AI photo boom', t: 'Background removal and photo clean-up are among the most-used AI tools for sellers and creators.' },
       { h: 'Pairs with JpgSize.com', t: 'Both image tool names are available together.' },
     ],
     faq: [
       { q: 'How is PicCleaner.com spelled?', a: 'P-I-C-C-L-E-A-N-E-R: “pic” and “cleaner” joined, with a double C where the two words meet.' },
-      { q: 'What product fits PicCleaner.com?', a: 'An AI photo clean up tool: background removal, object removal, noise and blur reduction for ecommerce and social media.' },
+      { q: 'What product fits PicCleaner.com?', a: 'An AI photo clean-up tool: background removal, object removal, noise and blur reduction for ecommerce and social media.' },
     ],
     keywords: ['photo cleaner', 'background remover', 'ai photo editor', 'image tool'],
   },
@@ -445,15 +445,15 @@ export const domains = [
     est: [200, 800],
     registered: '2026-01-23',
     kind: 'Brandable',
-    tagline: 'Five letters for domain name know how.',
+    tagline: 'Five letters for domain name know-how.',
     meaning: 'DN is the industry shorthand for domain names; “how” promises guides and answers.',
     summary:
-      'DnHow.com is a five letter brandable .com domain for sale. “DN” is how domain investors refer to domain names, so the name suits a domain investing blog, a how to guide site, a domain valuation tool or a broker service.',
-    uses: ['Domain investing blog and guides', 'Domain appraisal or search tool', 'Domain broker or marketplace', 'Web hosting how to tutorials'],
+      'DnHow.com is a five-letter brandable .com domain for sale. “DN” is how domain investors refer to domain names, so the name suits a domain investing blog, a how-to guide site, a domain valuation tool or a broker service.',
+    uses: ['Domain investing blog and guides', 'Domain appraisal or search tool', 'Domain broker or marketplace', 'Web hosting how-to tutorials'],
     buyers: 'Domain investors, registrars, hosting companies and educators.',
     points: [
       { h: 'Industry shorthand', t: 'Domainers say “DN” every day. The name speaks to them directly.' },
-      { h: 'Short .com', t: 'Five letters keeps it easy to type and to fit in a logo.' },
+      { h: 'Short .com', t: 'Five letters keep it easy to type and to fit in a logo.' },
       { h: 'Content friendly', t: '“How” invites guides, tutorials and answers, which is how content sites grow.' },
     ],
     faq: [
@@ -467,11 +467,11 @@ export const domains = [
     cat: 'work',
     est: [500, 2000],
     registered: '2012-01-31',
-    kind: 'Two word brand',
+    kind: 'Two-word brand',
     tagline: 'The front page for freelancers.',
     meaning: 'Freelance plus front: the front line, the front page, or a storefront for independent workers.',
     summary:
-      'FreelanceFront.com is a two word .com domain for sale. It suits a freelance job board, a portfolio and storefront builder for freelancers, a freelance news site, or a community for independent workers worldwide.',
+      'FreelanceFront.com is a two-word .com domain for sale. It suits a freelance job board, a portfolio and storefront builder for freelancers, a freelance news site, or a community for independent workers worldwide.',
     uses: ['Freelance job board', 'Freelancer portfolio and storefront builder', 'Freelance news and resources', 'Community and training platform'],
     buyers: 'Job platforms, HR tech, freelancer communities and training academies.',
     points: [

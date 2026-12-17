@@ -27,7 +27,7 @@ const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', 
 
 const usd = (n) => '$' + n.toLocaleString('en-US');
 const estText = (d) => `${usd(d.est[0])} to ${usd(d.est[1])}`;
-const ageText = (d) => { if (!d.registered) return ''; const y = (Date.parse(TODAY) - Date.parse(d.registered)) / 3.15576e10; return y < 1 ? 'Under 1 year' : `${Math.floor(y)} year${Math.floor(y) > 1 ? 's' : ''}`; };
+const ageText = (d) => { if (!d.registered) return ''; const y = (Date.parse(TODAY) - Date.parse(d.registered)) / 3.15576e10; return y < 1 ? 'Less than a year' : `${Math.floor(y)} year${Math.floor(y) > 1 ? 's' : ''}`; };
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const D = domains.map((d) => ({ ...d, slug: slugOf(d.name), tld: tldOf(d.name), len: split(d.name)[0].length }));
 const bySlug = Object.fromEntries(D.map((d) => [d.slug, d]));
@@ -36,7 +36,7 @@ const catCounts = D.reduce((a, d) => ((a[d.cat] = (a[d.cat] || 0) + 1), a), {});
 
 const general = [
   { q: 'How do I buy a domain from this portfolio?', a: 'Choose a name and press Make an offer. Send your price, currency and contact details. The owner replies by email to accept, counter or ask a question. Once a price is agreed, payment and transfer follow the steps on the How it works page.' },
-  { q: 'Are the prices fixed?', a: 'No. Every name is open to offers. Serious offers get a reply, and the owner may send a counter offer.' },
+  { q: 'Are the prices fixed?', a: 'No. Every name is open to offers. Serious offers get a reply, and the owner may send a counteroffer.' },
   { q: 'How is my payment protected?', a: 'For larger deals you can pay through Escrow.com, which holds the money until the domain is in your account. For smaller deals the buyer and seller can agree on a direct method such as a bank transfer.' },
   { q: 'How are .pk and .com.pk domains transferred?', a: 'Pakistani domains are managed by PKNIC. After payment, the ownership change is filed with PKNIC so the domain is registered in your name. The owner guides you through each step.' },
   { q: 'How are .com domains transferred?', a: 'A .com is moved to the registrar account of your choice with an authorisation code, or pushed directly if you use the same registrar. You control it from that moment.' },
@@ -118,7 +118,7 @@ const footer = (rel) => `
 const dialog = (preset = '') => `
 <dialog class="offer" id="offer" aria-labelledby="offer-title">
   <div class="offer-head">
-    <div><h2 id="offer-title" data-offer-title>Make an offer</h2><p>No fixed prices. Send your number and you get a reply by email.</p></div>
+    <div><h2 id="offer-title" data-offer-title>Make an offer</h2><p>No fixed prices. Send your number and you will get a reply by email.</p></div>
     <button type="button" class="x" data-close aria-label="Close">${icons.x}</button>
   </div>
   <form novalidate>
@@ -218,7 +218,7 @@ const tldLabel = { pk: '.pk', 'com.pk': '.com.pk', com: '.com' };
 const rowHtml = (rel, d) => `
     <li class="row" data-tld="${d.tld}" data-cat="${d.cat}" data-search="${esc([d.name, categories[d.cat].label, d.kind, ...d.keywords, ...d.uses].join(' ').toLowerCase())}">
       <a class="row-name" href="${L(rel, `domains/${d.slug}/`)}"><span>${nameHtml(d.name)}</span></a>
-      <p class="row-meta"><b>Est. ${estText(d)}</b>${esc(d.kind)}, ${d.len} letters${d.registered ? `, ${ageText(d).toLowerCase()} old` : ''}<span class="row-tag">${esc(d.tagline)}</span></p>
+      <p class="row-meta"><b>Est. ${estText(d)}</b>${esc(d.kind)}, ${d.len} characters${d.registered ? `, ${ageText(d).toLowerCase()} old` : ''}<span class="row-tag">${esc(d.tagline)}</span></p>
       ${offerBtn(d.name, 'Make offer', 'small ghost')}
     </li>`;
 const catKeys = Object.keys(categories);
@@ -300,9 +300,9 @@ const home = () => {
     <div class="sticky"><h2 class="h2" id="why" data-reveal>Why buy a name here</h2></div>
     <ul class="reasons">
       <li data-reveal><h3>Straight from the owner</h3><p>No marketplace in the middle and no broker commission added to your price. You talk to the person who holds the domain.</p></li>
-      <li data-reveal><h3>Pakistan’s short names</h3><p>Single words like Lend, Ghost, Claim and Song on .pk are limited. Once one is in use, nobody else can register it.</p></li>
-      <li data-reveal><h3>Global .com brands</h3><p>Brandables and exact match names like AnalyzeUrl.com, FreelanceFront.com and RevenueHarbor.com for products that sell worldwide.</p></li>
-      <li data-reveal><h3>Sets that work together</h3><p>Lend and Borrow, JpgSize and PicCeaner, Horror and Ghost: related names can be bought as one bundle.</p></li>
+      <li data-reveal><h3>Pakistan’s short names</h3><p>Single words like Lend, Ghost, Claim and Song on .pk are limited. Once one is taken, nobody else can register it.</p></li>
+      <li data-reveal><h3>Global .com brands</h3><p>Brandables and exact-match names like AnalyzeUrl.com, FreelanceFront.com and RevenueHarbor.com for products that sell worldwide.</p></li>
+      <li data-reveal><h3>Sets that work together</h3><p>Lend and Borrow, JpgSize and PicCleaner, Horror and Ghost: related names can be bought as one bundle.</p></li>
       <li data-reveal><h3>Your price, your currency</h3><p>Offer in rupees, dollars, euros, pounds, dirhams or riyals. Every serious offer gets a reply.</p></li>
     </ul>
   </div>
@@ -384,7 +384,7 @@ const domainPage = (d) => {
         <ul class="points">${d.points.map((p) => `<li><h3>${esc(p.h)}</h3><p>${esc(p.t)}</p></li>`).join('')}</ul></section>
       <section aria-labelledby="val"><h2 id="val">What is ${esc(d.name)} worth?</h2>
         <p class="est"><span>Estimated value</span><strong>${estText(d)}</strong></p>
-        <p>Our estimate for ${esc(d.name)} is ${estText(d)}. It weighs the ${d.len} character length, the .${esc(d.tld)} extension, that it is a ${esc(d.kind.toLowerCase())}${d.registered ? `, its registration in ${d.registered.slice(0, 4)}` : ''} and demand in the ${esc(categories[d.cat].label)} market. It is a guide, not a certified appraisal or a list price: offers below or above the range are welcome.</p></section>
+        <p>Our estimate for ${esc(d.name)} is ${estText(d)}. It takes into account the ${d.len}-character length, the .${esc(d.tld)} extension, the name type (${esc(d.kind.replace(/^\w/, (c) => c.toLowerCase()).replace(/^urdu/, 'Urdu'))})${d.registered ? `, its registration in ${d.registered.slice(0, 4)}` : ''} and demand in the ${esc(categories[d.cat].label)} market. It is a guide, not a certified appraisal or a list price: offers below or above the range are welcome.</p></section>
       <section aria-labelledby="who"><h2 id="who">Who should buy it</h2><p>${esc(d.buyers)}</p>
         <p>Ready to talk price? ${'<a href="#offer" data-offer="' + esc(d.name) + '">Make an offer on ' + esc(d.name) + '</a>'}. You can also read <a href="${L(rel, 'how-it-works/')}">how payment and transfer work</a>.</p></section>
       <section aria-labelledby="dfaq"><h2 id="dfaq">${esc(d.name)} questions</h2>${faqBlock(faqs)}</section>
@@ -448,9 +448,9 @@ const catPage = (c) => {
 const hostFaq = [
   { q: 'Can I buy hosting together with a domain?', a: 'Yes. In the offer form choose Domain + hosting and pick a plan. Once the domain is transferred to you, the hosting account is set up and connected to it.' },
   { q: 'Can I order hosting without buying a domain here?', a: 'Yes. Choose Hosting only in the form, or press View Plan on any plan to order it directly from ' + hosting.provider + '.' },
-  { q: 'What does the first month price mean?', a: 'Each plan starts at a lower price for the first month and then renews at the monthly rate shown under it.' },
+  { q: 'What does the first-month price mean?', a: 'Each plan starts at a lower price for the first month and then renews at the monthly rate shown under it.' },
   { q: 'Which plans include a free domain?', a: 'Gold and Diamond include one free .com domain registration. All plans include free SSL, malware scanning and the SitePad site builder.' },
-  { q: 'Can I install WordPress?', a: 'Yes. Every plan comes with a cPanel account and one click installs for WordPress, Joomla and Magento.' },
+  { q: 'Can I install WordPress?', a: 'Yes. Every plan comes with a cPanel account and one-click installs for WordPress, Joomla and Magento.' },
 ];
 const hostingPage = () => {
   const rel = '../';
@@ -497,7 +497,7 @@ const howPage = () => {
     <div class="sticky"><h2 class="h2">The details</h2></div>
     <ul class="reasons">
       <li><h3>Your offer</h3><p>Use the Make an offer button on any page. The domain is filled in for you. Add your price, currency, name and email. A phone or WhatsApp number is optional.</p></li>
-      <li><h3>Negotiation</h3><p>The owner reads every offer and replies by email. You may get an acceptance, a counter offer, or a question about your plans.</p></li>
+      <li><h3>Negotiation</h3><p>The owner reads every offer and replies by email. You may get an acceptance, a counteroffer, or a question about your plans.</p></li>
       <li><h3>Payment</h3><p>For larger amounts, Escrow.com holds your payment and only releases it once you confirm the domain is yours. Smaller deals can use a bank transfer or another method both sides accept.</p></li>
       <li><h3>Transfer of .pk and .com.pk</h3><p>Pakistani domains are registered with PKNIC. After payment, the ownership change is filed with PKNIC so the domain is listed under your name and contact details.</p></li>
       <li><h3>Transfer of .com</h3><p>The domain is pushed to your account if you use the same registrar, or moved to your registrar with an authorisation code. You then control its settings.</p></li>
