@@ -1,5 +1,5 @@
 // The portfolio. .com registration dates come from Verisign RDAP (checked 2026-12-16).
-// est: our estimated resale range in USD, from length, extension, word type and demand. Not an appraisal.
+// est: internal estimate in USD (not shown on the site).
 
 export const categories = {
   finance: { label: 'Finance & fintech', blurb: 'Lending, insurance claims and revenue names for banks, NBFCs and fintech apps.' },
