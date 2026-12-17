@@ -455,7 +455,7 @@ const hostFaq = [
 const hostingPage = () => {
   const rel = '../';
   const body = `
-<section class="page-hero wrap"><p class="kind"><i aria-hidden="true"></i>${esc(hosting.label)}</p><h1>${esc(hosting.product)}</h1><p>Your domain needs a home. Fast NVMe hosting on a corporate VIP server in the USA with free SSL, cPanel and 24/7 support, from ${money(hosting.plans[0].intro)} for the first month. Order on its own or together with a domain.</p></section>
+<section class="page-hero wrap"><p class="kind"><i aria-hidden="true"></i>${esc(hosting.label)}</p><h1>${esc(hosting.product)}</h1><p>Your domain needs a home. Fast NVMe hosting on a corporate VIP server in the USA with free SSL, cPanel, and 24/7 support, starting at ${money(hosting.plans[0].intro)} for the first month. Order standalone or bundled with a domain.</p></section>
 <section class="sec wrap" style="padding-top:16px" aria-labelledby="pl"><h2 class="sr" id="pl">Plans</h2>${planCards(rel)}</section>
 <section class="field sec" aria-labelledby="inc"><div class="wrap">
   <div class="sec-head"><h2 id="inc">In every plan</h2><p>Hosting by ${esc(hosting.provider)}. Order directly, or add a plan to your domain offer.</p></div>
