@@ -115,16 +115,35 @@
   const status = form.querySelector('.status');
   const title = dlg.querySelector('[data-offer-title]');
   let opener = null;
+  const planF = form.querySelector('[data-plan-field]');
+  const domF = form.querySelector('[data-domain-field]');
+  const amtLabel = form.querySelector('[data-amount-label]');
+  const syncNeed = () => {
+    const need = form.querySelector('[name=need]:checked').value;
+    planF.hidden = need === 'Domain only';
+    domF.hidden = need === 'Hosting only';
+    sel.required = need !== 'Hosting only';
+    const amt = form.querySelector('[name=amount]');
+    amt.required = need !== 'Hosting only';
+    form.querySelector('[data-amount-field]').hidden = need === 'Hosting only';
+    amtLabel.textContent = need === 'Domain + hosting' ? 'Your offer for the domain (hosting billed separately)' : 'Your offer for the domain';
+    const t = need === 'Hosting only' ? 'Hosting request' : sel.value ? 'Offer on ' + sel.value : 'Make an offer';
+    title.textContent = t;
+  };
+  form.querySelectorAll('[name=need]').forEach((r) => r.addEventListener('change', syncNeed));
   const open = (domain, el) => {
     opener = el || null;
+    const plan = el && el.dataset.plan;
+    form.querySelector(`[name=need][value="${plan ? 'Domain + hosting' : 'Domain only'}"]`).checked = true;
+    if (plan) { const o = [...form.plan.options].find((x) => x.value.toLowerCase() === plan); if (o) form.plan.value = o.value; }
     dlg.classList.remove('sent');
     status.textContent = ''; status.classList.remove('err');
     if (domain) sel.value = domain;
-    title.textContent = sel.value ? 'Offer on ' + sel.value : 'Make an offer';
+    syncNeed();
     dlg.showModal();
     setTimeout(() => form.querySelector('[name=name]').focus(), 60);
   };
-  sel.addEventListener('change', () => (title.textContent = 'Offer on ' + sel.value));
+  sel.addEventListener('change', syncNeed);
   d.addEventListener('click', (e) => {
     const t = e.target.closest('[data-offer]');
     if (t) { e.preventDefault(); open(t.dataset.offer, t); }
@@ -145,8 +164,11 @@
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
     delete data.company_site;
-    const amount = Number(data.amount).toLocaleString('en-US') + ' ' + data.currency;
-    const subject = 'Offer for ' + data.domain + ': ' + amount;
+    const hostOnly = data.need === 'Hosting only';
+    if (hostOnly) { delete data.domain; delete data.amount; }
+    if (data.need === 'Domain only') delete data.plan;
+    const amount = hostOnly ? '' : Number(data.amount).toLocaleString('en-US') + ' ' + data.currency;
+    const subject = hostOnly ? 'Hosting request: ' + data.plan + ' plan' : 'Offer for ' + data.domain + ': ' + amount + (data.plan ? ' + ' + data.plan + ' hosting' : '');
     const btn = form.querySelector('[type=submit]');
     if (cfg.endpoint) {
       btn.disabled = true; status.textContent = 'Sending your offer…'; status.classList.remove('err');
@@ -155,7 +177,7 @@
         if (cfg.accessKey) body.access_key = cfg.accessKey;
         const r = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
-        dlg.querySelector('[data-done-domain]').textContent = data.domain;
+        dlg.querySelector('[data-done-domain]').textContent = data.domain || data.plan + ' hosting';
         dlg.classList.add('sent'); form.reset();
       } catch (err) {
         status.textContent = 'The offer could not be sent. Please try again, or email ' + cfg.email + '.';
@@ -165,11 +187,11 @@
     }
     // No form service configured yet: open a pre-filled email instead.
     const lines = [
-      'Domain: ' + data.domain, 'Offer: ' + amount, 'Name: ' + data.name, 'Email: ' + data.email,
+      'Request: ' + data.need, data.domain ? 'Domain: ' + data.domain : '', amount ? 'Offer: ' + amount : '', data.plan ? 'Hosting plan: ' + data.plan : '', 'Name: ' + data.name, 'Email: ' + data.email,
       data.phone ? 'Phone / WhatsApp: ' + data.phone : '', '', data.message || '',
-    ].filter((l, i) => l !== '' || i > 4);
+    ].filter((l, i, a) => l !== '' || i === a.length - 2);
     location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-    dlg.querySelector('[data-done-domain]').textContent = data.domain;
+    dlg.querySelector('[data-done-domain]').textContent = data.domain || data.plan + ' hosting';
     dlg.classList.add('sent');
   });
 })();

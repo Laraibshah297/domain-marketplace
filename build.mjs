@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site } from './src/data/site.mjs';
+import { site, hosting } from './src/data/site.mjs';
 import { domains, categories, slugOf } from './src/data/domains.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -40,6 +40,7 @@ const general = [
   { q: 'How is my payment protected?', a: 'For larger deals you can pay through Escrow.com, which holds the money until the domain is in your account. For smaller deals the buyer and seller can agree on a direct method such as a bank transfer.' },
   { q: 'How are .pk and .com.pk domains transferred?', a: 'Pakistani domains are managed by PKNIC. After payment, the ownership change is filed with PKNIC so the domain is registered in your name. The owner guides you through each step.' },
   { q: 'How are .com domains transferred?', a: 'A .com is moved to the registrar account of your choice with an authorisation code, or pushed directly if you use the same registrar. You control it from that moment.' },
+  { q: 'Do you also sell hosting?', a: 'Yes. Hosting plans start at $0.99 for the first month. You can add a plan to a domain offer, or order hosting on its own from the Hosting page.' },
   { q: 'Can I pay in Pakistani rupees?', a: 'Yes. You can make an offer in PKR, USD, EUR, GBP, AED or SAR.' },
   { q: 'How are the estimated values calculated?', a: 'Each range is our own estimate, based on length, extension, whether the name is a dictionary word or a brandable, its age and the size of the market it fits. It is a guide for buyers, not a certified appraisal or a list price, and offers below or above the range are welcome.' },
   { q: 'Can I buy several domains together?', a: 'Yes. Name every domain you want in the message field of the offer form, and the owner can price them as one bundle.' },
@@ -73,6 +74,7 @@ const header = (rel, current) => `
     <a class="brand" href="${L(rel)}"><span class="brand-mark" aria-hidden="true">${esc(site.mark)}</span><span>${esc(site.name)} <small>Premium domains</small></span></a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="${L(rel)}#portfolio">Portfolio</a>
+      <a class="link" href="${L(rel, 'hosting/')}"${current === 'hosting' ? ' aria-current="page"' : ''}>Hosting</a>
       <a class="link" href="${L(rel, 'how-it-works/')}"${current === 'how' ? ' aria-current="page"' : ''}>How it works</a>
       <a class="link" href="${L(rel, 'faq/')}"${current === 'faq' ? ' aria-current="page"' : ''}>FAQ</a>
       ${btn('Make an offer', { cls: 'small', attrs: 'data-offer="" aria-haspopup="dialog"', arrow: false })}
@@ -94,6 +96,7 @@ const footer = (rel) => `
         <div><h2>Buying</h2><ul>
           <li><a href="${L(rel)}#portfolio">All domains</a></li>
           <li><a href="${L(rel, 'how-it-works/')}">How it works</a></li>
+          <li><a href="${L(rel, 'hosting/')}">Web hosting</a></li>
           <li><a href="${L(rel, 'faq/')}">FAQ</a></li>
           <li><a href="#offer" data-offer="">Make an offer</a></li>
         </ul></div>
@@ -119,13 +122,22 @@ const dialog = (preset = '') => `
     <button type="button" class="x" data-close aria-label="Close">${icons.x}</button>
   </div>
   <form novalidate>
-    <div class="fld full"><label for="f-domain">Domain <span class="req" aria-hidden="true">*</span></label>
+    <fieldset class="fld full need"><legend>What do you need?</legend>
+      <div class="seg">
+        <label><input type="radio" name="need" value="Domain only" checked><span>Domain</span></label>
+        <label><input type="radio" name="need" value="Domain + hosting"><span>Domain + hosting</span></label>
+        <label><input type="radio" name="need" value="Hosting only"><span>Hosting only</span></label>
+      </div>
+    </fieldset>
+    <div class="fld full" data-plan-field hidden><label for="f-plan">Hosting plan</label>
+      <select id="f-plan" name="plan">${hosting.plans.map((p) => `<option value="${esc(p.name)}"${p.popular ? ' selected' : ''}>${esc(p.name)}: ${money(p.intro)}, then ${money(p.renew)}/mo</option>`).join('')}</select></div>
+    <div class="fld full" data-domain-field><label for="f-domain">Domain <span class="req" aria-hidden="true">*</span></label>
       <select id="f-domain" name="domain" required data-default="${esc(preset)}">
         ${D.map((d) => `<option${d.name === preset ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}
       </select></div>
     <div class="fld"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true"></div>
     <div class="fld"><label for="f-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-required="true"></div>
-    <div class="fld full"><label for="f-amount">Your offer <span class="req" aria-hidden="true">*</span></label>
+    <div class="fld full" data-amount-field><label for="f-amount"><span data-amount-label>Your offer for the domain</span> <span class="req" aria-hidden="true">*</span></label>
       <div class="amount">
         <select name="currency" aria-label="Currency">${site.currencies.map((c) => `<option>${c}</option>`).join('')}</select>
         <input id="f-amount" name="amount" type="number" inputmode="decimal" min="1" step="any" placeholder="Amount" required>
@@ -139,7 +151,7 @@ const dialog = (preset = '') => `
   </form>
   <div class="done" tabindex="-1">
     <h3>Offer ready.</h3>
-    <p>Your offer for <strong data-done-domain></strong> is on its way. If your email app opened, press send there to finish.</p>
+    <p>Your request for <strong data-done-domain></strong> is on its way. If your email app opened, press send there to finish.</p>
     ${btn('Close', { cls: 'ghost', attrs: 'data-close', arrow: false })}
   </div>
 </dialog>`;
@@ -210,6 +222,26 @@ const rowHtml = (rel, d) => `
       ${offerBtn(d.name, 'Make offer', 'small ghost')}
     </li>`;
 const catKeys = Object.keys(categories);
+const money = (n) => '$' + n.toFixed(2);
+const planCards = (rel, withOrder = true) => `<ul class="plans">${hosting.plans.map((p) => `
+  <li class="plan${p.popular ? ' pop' : ''}">
+    ${p.popular ? '<span class="plan-flag">Most popular</span>' : ''}
+    <h3>${esc(p.name)}</h3>
+    <p class="plan-for">${esc(p.best)}</p>
+    <p class="plan-price"><b>${money(p.intro)}</b><span>first month</span></p>
+    <p class="plan-renew">then ${money(p.renew)} a month</p>
+    <ul class="plan-spec">
+      <li><b>${p.sites}</b> ${p.sites > 1 ? 'websites' : 'website'}</li>
+      <li><b>${p.storage}</b> NVMe SSD</li>
+      <li><b>${p.bandwidth}</b> bandwidth</li>
+      <li><b>${p.email}</b> email ${p.email > 1 ? 'accounts' : 'account'}</li>
+      <li>${p.freeDomain ? '<b>Free</b> .com domain' : 'Free SSL and malware scan'}</li>
+    </ul>
+    <div class="plan-cta">
+      ${withOrder ? btn('Order now', { href: p.order, cls: p.popular ? 'accent' : '', attrs: 'rel="noopener" target="_blank"', sr: `${p.name} plan (opens ${hosting.provider})` }) : ''}
+      ${btn('Ask with a domain', { cls: 'ghost', arrow: false, attrs: `data-offer="" data-plan="${p.id}" aria-haspopup="dialog"`, sr: `${p.name} plan` })}
+    </div>
+  </li>`).join('')}</ul>`;
 const home = () => {
   const rel = '';
   const groups = catKeys.map((c) => `
@@ -256,6 +288,11 @@ const home = () => {
   <p class="count" data-count aria-live="polite">${D.length} names shown</p>
   <div data-index>${groups}</div>
   <p class="empty" data-empty hidden>No name matches that search. Try a broader word, or <a href="#offer" data-offer="">ask the owner</a> directly.</p>
+</section>
+
+<section class="sec wrap hosting-band" id="hosting" aria-labelledby="hs">
+  <div class="sec-head"><h2 id="hs">Add hosting to your domain</h2><p>Bought a name? Put it online the same day. Fast NVMe hosting with free SSL and cPanel, from ${money(hosting.plans[0].intro)} for the first month. <a href="${L(rel, 'hosting/')}">Compare all plans</a>.</p></div>
+  ${planCards(rel)}
 </section>
 
 <section class="sec wrap" aria-labelledby="why">
@@ -355,7 +392,14 @@ const domainPage = (d) => {
   </div>
 </div>
 
-<section class="sec wrap" aria-labelledby="rel" style="padding-top:0">
+<section class="wrap" aria-labelledby="hb">
+  <div class="host-strip">
+    <div><h2 id="hb">Launch ${esc(d.name)} with hosting</h2><p>Add a hosting plan to your offer and get the site online right after transfer. From ${money(hosting.plans[0].intro)} for the first month, free SSL included.</p></div>
+    <div class="hero-cta">${btn('Offer with hosting', { cls: 'accent', attrs: `data-offer="${esc(d.name)}" data-plan="gold" aria-haspopup="dialog"` })}${btn('See plans', { cls: 'ghost', href: L(rel, 'hosting/') })}</div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="rel">
   <div class="sec-head"><h2 id="rel">Related names</h2><p>Names that pair well with ${esc(d.name)}. Ask for a bundle price in your offer.</p></div>
   <ul class="related">${related.map((r) => `<li><a href="${L(rel, `domains/${r.slug}/`)}"><strong>${nameHtml(r.name)}</strong><span>${esc(r.tagline)}</span></a></li>`).join('')}</ul>
 </section>
@@ -398,6 +442,33 @@ const catPage = (c) => {
     crumbSchema([['Home', ''], [categories[c].label, path]]),
   ];
   write(`${path}index.html`, page({ rel, path, title: `${categories[c].label} domains for sale | ${site.name}`, desc: clip(`${categories[c].blurb} Browse ${list.map((d) => d.name).join(', ')}. Make an offer on any name.`), og: 'og/home.png', body, schema }));
+};
+
+/* ---------- hosting page ---------- */
+const hostFaq = [
+  { q: 'Can I buy hosting together with a domain?', a: 'Yes. In the offer form choose Domain + hosting and pick a plan. Once the domain is transferred to you, the hosting account is set up and connected to it.' },
+  { q: 'Can I order hosting without buying a domain here?', a: 'Yes. Choose Hosting only in the form, or press Order now on any plan to order it directly from ' + hosting.provider + '.' },
+  { q: 'What does the first month price mean?', a: 'Each plan starts at a lower price for the first month and then renews at the monthly rate shown under it.' },
+  { q: 'Which plans include a free domain?', a: 'Gold and Diamond include one free .com domain registration. All plans include free SSL, malware scanning and the SitePad site builder.' },
+  { q: 'Can I install WordPress?', a: 'Yes. Every plan comes with a cPanel account and one click installs for WordPress, Joomla and Magento.' },
+];
+const hostingPage = () => {
+  const rel = '../';
+  const body = `
+<section class="page-hero wrap"><h1>Web hosting for your domain</h1><p>Your domain needs a home. Fast NVMe hosting with free SSL, cPanel and 24/7 support, from ${money(hosting.plans[0].intro)} for the first month. Order on its own or together with a domain.</p></section>
+<section class="sec wrap" style="padding-top:16px" aria-labelledby="pl"><h2 class="sr" id="pl">Plans</h2>${planCards(rel)}</section>
+<section class="field sec" aria-labelledby="inc"><div class="wrap">
+  <div class="sec-head"><h2 id="inc">In every plan</h2><p>Hosting by ${esc(hosting.provider)}. Order directly, or add a plan to your domain offer.</p></div>
+  <ul class="incl">${hosting.included.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+</div></section>
+<section class="sec wrap" aria-labelledby="hf"><div class="split"><div class="sticky"><h2 class="h2" id="hf">Hosting questions</h2></div>${faqBlock(hostFaq)}</div></section>
+<section class="close wrap" aria-labelledby="cl"><h2 id="cl"><button type="button" data-offer="" data-plan="gold" aria-haspopup="dialog">Domain + hosting.</button></h2><p>Pick a name from the <a href="${L(rel)}#portfolio">portfolio</a> and add a plan in one request.</p></section>`;
+  const schema = [
+    { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Web hosting', name: 'Web hosting plans', url: abs('hosting/'), provider: { '@type': 'Organization', name: hosting.provider, url: 'https://ritedomain.com/' },
+      offers: hosting.plans.map((p) => ({ '@type': 'Offer', name: p.name + ' hosting', price: p.intro.toFixed(2), priceCurrency: 'USD', url: p.order, description: `${money(p.intro)} first month, then ${money(p.renew)} per month. ${p.sites} website(s), ${p.storage} NVMe SSD, ${p.bandwidth} bandwidth.` })) },
+    faqSchema(hostFaq), crumbSchema([['Home', ''], ['Hosting', 'hosting/']]),
+  ];
+  write('hosting/index.html', page({ rel, path: 'hosting/', title: `Web hosting plans from $0.99 | ${site.name}`, desc: `Fast NVMe web hosting with free SSL, cPanel and 24/7 support, from $0.99 for the first month. Order on its own or together with a premium domain.`, og: 'og/home.png', body, schema, current: 'hosting' }));
 };
 
 /* ---------- inner pages ---------- */
@@ -449,7 +520,7 @@ const notFound = () => {
 
 /* ---------- machine readable files ---------- */
 const files = () => {
-  const urls = ['', 'how-it-works/', 'faq/', ...catKeys.map((c) => `category/${c}/`), ...D.map((d) => `domains/${d.slug}/`)];
+  const urls = ['', 'hosting/', 'how-it-works/', 'faq/', ...catKeys.map((c) => `category/${c}/`), ...D.map((d) => `domains/${d.slug}/`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.startsWith('domains') ? 'monthly' : 'weekly'}</changefreq><priority>${u === '' ? '1.0' : u.startsWith('domains') || u.startsWith('category') ? '0.8' : '0.5'}</priority></url>`).join('\n')}
@@ -473,6 +544,9 @@ ${D.length} domain names are for sale directly from the owner in ${site.location
 ## Domains for sale, by category
 Estimated values are the seller's own guide ranges in USD, not appraisals or list prices.
 ${catKeys.map((c) => `\n### [${categories[c].label}](${abs(`category/${c}/`)})\n` + D.filter((d) => d.cat === c).map((d) => `- [${d.name}](${abs(`domains/${d.slug}/`)}): ${d.tagline} Best for: ${d.uses.slice(0, 2).join('; ')}. Estimated value ${estText(d)}.`).join('\n')).join('\n')}
+
+## Web hosting (secondary offer)
+Hosting by ${hosting.provider}: ${hosting.plans.map((p) => `${p.name} ${money(p.intro)} first month then ${money(p.renew)}/mo (${p.sites} site${p.sites > 1 ? 's' : ''}, ${p.storage})`).join('; ')}. Details: ${abs('hosting/')}
 
 ## How to buy
 - [How it works](${abs('how-it-works/')}): offer, agree the price, pay through escrow, transfer.
@@ -511,5 +585,5 @@ ${general.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 };
 
-home(); D.forEach(domainPage); catKeys.forEach(catPage); faqPage(); howPage(); notFound(); files();
-console.log(`Built ${D.length + 5 + Object.keys(categories).length} pages into dist/ ${PREVIEW ? '(preview links)' : ''}`);
+home(); D.forEach(domainPage); catKeys.forEach(catPage); hostingPage(); faqPage(); howPage(); notFound(); files();
+console.log(`Built ${D.length + 6 + Object.keys(categories).length} pages into dist/ ${PREVIEW ? '(preview links)' : ''}`);
