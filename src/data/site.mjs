@@ -23,7 +23,8 @@ export const site = {
 
 // Hosting: secondary offer. Specs and prices from ritedomain.com (checked 2026-12-17). Order links go there.
 export const hosting = {
-  product: 'Web Hosting at Corporate VIP Server (USA)',
+  label: 'Web Hosting',
+  product: 'Corporate VIP Server (USA)',
   provider: 'RiteDomain',
   url: 'https://ritedomain.com/hosting-plans/',
   plans: [

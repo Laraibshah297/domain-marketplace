@@ -219,8 +219,8 @@ p a:hover{color:var(--accent)}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{color:var(--ink)}
 .dhero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
-.page-hero .kind,.dhero .kind{display:inline-flex;gap:8px;align-items:center;font-size:.92rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);margin-bottom:24px}
-.page-hero .kind i,.dhero .kind i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.page-hero .kind,.dhero .kind,.sec-head .kind{display:inline-flex;gap:8px;align-items:center;font-size:.92rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);margin-bottom:24px}
+.page-hero .kind i,.dhero .kind i,.sec-head .kind i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .dhero h1{font-size:var(--fs-display);font-weight:850;letter-spacing:-.06em;line-height:.88;margin:0;overflow-wrap:anywhere}
 .dhero .lede{font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.015em;line-height:1.3;max-width:34ch;margin:clamp(20px,3vw,36px) 0 0;font-weight:500}
 .dhero-foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px)}
@@ -367,3 +367,5 @@ dialog.offer[open]{animation:pop .5s var(--ease)}
   .group-head{grid-template-columns:1fr auto}
   .seg span{font-size:.85rem}
 }
+
+.sec-head .kind{margin-bottom:16px}
