@@ -23,6 +23,7 @@ export const site = {
 
 // Hosting: secondary offer. Specs and prices from ritedomain.com (checked 2026-12-17). Order links go there.
 export const hosting = {
+  product: 'Web Hosting at Corporate VIP Server (USA)',
   provider: 'RiteDomain',
   url: 'https://ritedomain.com/hosting-plans/',
   plans: [
@@ -31,5 +32,5 @@ export const hosting = {
     { id: 'gold', name: 'Gold', intro: 4.99, renew: 14.99, sites: 10, storage: '10 GB', bandwidth: '100 GB', email: 10, db: 10, freeDomain: true, best: 'Growing brands and online stores', popular: true, order: 'https://ritedomain.com/product/gold-package/' },
     { id: 'diamond', name: 'Diamond', intro: 9.99, renew: 19.99, sites: 50, storage: '50 GB', bandwidth: '500 GB', email: 50, db: 50, freeDomain: true, best: 'Agencies and many client sites', order: 'https://ritedomain.com/product/diamond-package/' },
   ],
-  included: ['NVMe SSD storage', 'Free SSL certificate', 'Free virus and malware scan', 'cPanel account', 'One click WordPress install', 'SitePad site builder', '99.9% uptime', '24/7 support'],
+  included: ['Corporate VIP server in the USA', 'NVMe SSD storage', 'Free SSL certificate', 'Free virus and malware scan', 'cPanel account', 'One click WordPress install', 'SitePad site builder', '99.9% uptime', '24/7 support'],
 };

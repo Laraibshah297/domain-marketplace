@@ -291,7 +291,7 @@ const home = () => {
 </section>
 
 <section class="sec wrap hosting-band" id="hosting" aria-labelledby="hs">
-  <div class="sec-head"><h2 id="hs">Add hosting to your domain</h2><p>Bought a name? Put it online the same day. Fast NVMe hosting with free SSL and cPanel, from ${money(hosting.plans[0].intro)} for the first month. <a href="${L(rel, 'hosting/')}">Compare all plans</a>.</p></div>
+  <div class="sec-head"><h2 id="hs">${esc(hosting.product)}</h2><p>Bought a name? Put it online the same day on a corporate VIP server in the USA. Fast NVMe hosting with free SSL and cPanel, from ${money(hosting.plans[0].intro)} for the first month. <a href="${L(rel, 'hosting/')}">Compare all plans</a>.</p></div>
   ${planCards(rel)}
 </section>
 
@@ -394,7 +394,7 @@ const domainPage = (d) => {
 
 <section class="wrap" aria-labelledby="hb">
   <div class="host-strip">
-    <div><h2 id="hb">Launch ${esc(d.name)} with hosting</h2><p>Add a hosting plan to your offer and get the site online right after transfer. From ${money(hosting.plans[0].intro)} for the first month, free SSL included.</p></div>
+    <div><h2 id="hb">Launch ${esc(d.name)} with hosting</h2><p>Add ${esc(hosting.product)} to your offer and get the site online right after transfer. From ${money(hosting.plans[0].intro)} for the first month, free SSL included.</p></div>
     <div class="hero-cta">${btn('Offer with hosting', { cls: 'accent', attrs: `data-offer="${esc(d.name)}" data-plan="gold" aria-haspopup="dialog"` })}${btn('See plans', { cls: 'ghost', href: L(rel, 'hosting/') })}</div>
   </div>
 </section>
@@ -455,7 +455,7 @@ const hostFaq = [
 const hostingPage = () => {
   const rel = '../';
   const body = `
-<section class="page-hero wrap"><h1>Web hosting for your domain</h1><p>Your domain needs a home. Fast NVMe hosting with free SSL, cPanel and 24/7 support, from ${money(hosting.plans[0].intro)} for the first month. Order on its own or together with a domain.</p></section>
+<section class="page-hero wrap"><p class="kind"><i aria-hidden="true"></i>Corporate VIP Server, USA</p><h1>${esc(hosting.product)}</h1><p>Your domain needs a home. Fast NVMe hosting on a corporate VIP server in the USA with free SSL, cPanel and 24/7 support, from ${money(hosting.plans[0].intro)} for the first month. Order on its own or together with a domain.</p></section>
 <section class="sec wrap" style="padding-top:16px" aria-labelledby="pl"><h2 class="sr" id="pl">Plans</h2>${planCards(rel)}</section>
 <section class="field sec" aria-labelledby="inc"><div class="wrap">
   <div class="sec-head"><h2 id="inc">In every plan</h2><p>Hosting by ${esc(hosting.provider)}. Order directly, or add a plan to your domain offer.</p></div>
@@ -464,11 +464,11 @@ const hostingPage = () => {
 <section class="sec wrap" aria-labelledby="hf"><div class="split"><div class="sticky"><h2 class="h2" id="hf">Hosting questions</h2></div>${faqBlock(hostFaq)}</div></section>
 <section class="close wrap" aria-labelledby="cl"><h2 id="cl"><button type="button" data-offer="" data-plan="gold" aria-haspopup="dialog">Domain + hosting.</button></h2><p>Pick a name from the <a href="${L(rel)}#portfolio">portfolio</a> and add a plan in one request.</p></section>`;
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Web hosting', name: 'Web hosting plans', url: abs('hosting/'), provider: { '@type': 'Organization', name: hosting.provider, url: 'https://ritedomain.com/' },
+    { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Web hosting', name: hosting.product, areaServed: 'Worldwide', availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'US' } } }, url: abs('hosting/'), provider: { '@type': 'Organization', name: hosting.provider, url: 'https://ritedomain.com/' },
       offers: hosting.plans.map((p) => ({ '@type': 'Offer', name: p.name + ' hosting', price: p.intro.toFixed(2), priceCurrency: 'USD', url: p.order, description: `${money(p.intro)} first month, then ${money(p.renew)} per month. ${p.sites} website(s), ${p.storage} NVMe SSD, ${p.bandwidth} bandwidth.` })) },
     faqSchema(hostFaq), crumbSchema([['Home', ''], ['Hosting', 'hosting/']]),
   ];
-  write('hosting/index.html', page({ rel, path: 'hosting/', title: `Web hosting plans from $0.99 | ${site.name}`, desc: `Fast NVMe web hosting with free SSL, cPanel and 24/7 support, from $0.99 for the first month. Order on its own or together with a premium domain.`, og: 'og/home.png', body, schema, current: 'hosting' }));
+  write('hosting/index.html', page({ rel, path: 'hosting/', title: `${hosting.product}, from $0.99 | ${site.name}`, desc: `Web hosting on a corporate VIP server in the USA: NVMe with free SSL, cPanel and 24/7 support, from $0.99 for the first month. Order on its own or together with a premium domain.`, og: 'og/home.png', body, schema, current: 'hosting' }));
 };
 
 /* ---------- inner pages ---------- */
@@ -545,8 +545,8 @@ ${D.length} domain names are for sale directly from the owner in ${site.location
 Estimated values are the seller's own guide ranges in USD, not appraisals or list prices.
 ${catKeys.map((c) => `\n### [${categories[c].label}](${abs(`category/${c}/`)})\n` + D.filter((d) => d.cat === c).map((d) => `- [${d.name}](${abs(`domains/${d.slug}/`)}): ${d.tagline} Best for: ${d.uses.slice(0, 2).join('; ')}. Estimated value ${estText(d)}.`).join('\n')).join('\n')}
 
-## Web hosting (secondary offer)
-Hosting by ${hosting.provider}: ${hosting.plans.map((p) => `${p.name} ${money(p.intro)} first month then ${money(p.renew)}/mo (${p.sites} site${p.sites > 1 ? 's' : ''}, ${p.storage})`).join('; ')}. Details: ${abs('hosting/')}
+## ${hosting.product} (secondary offer)
+Hosting by ${hosting.provider} on a corporate VIP server in the USA: ${hosting.plans.map((p) => `${p.name} ${money(p.intro)} first month then ${money(p.renew)}/mo (${p.sites} site${p.sites > 1 ? 's' : ''}, ${p.storage})`).join('; ')}. Details: ${abs('hosting/')}
 
 ## How to buy
 - [How it works](${abs('how-it-works/')}): offer, agree the price, pay through escrow, transfer.
